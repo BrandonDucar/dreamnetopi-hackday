@@ -191,7 +191,7 @@ function injectStrawberryChaos() {
   strawberry.marketAllocated = 0; // 0 bags for market!
   strawberry.status = "DEFICIT_PROTECTED";
 
-  state.meta.operationalStatus = "REHEARSAL_ALERT";
+  state.meta.operationalStatus = "SIMULATED_REHEARSAL_ALERT";
   state.meta.octopusState = "REHEARSING_DISRUPTION";
 
   const newOffer = {
@@ -334,13 +334,13 @@ function approveDecision() {
   }
 
   state.history.unshift({
-    event: `${new Date().toLocaleTimeString()} - Strawberry Shortage Pivot Approved`,
+    event: `${new Date().toLocaleTimeString()} - Local Strawberry Shortage Rehearsal Simulated`,
     description: "Local rehearsal state updated only. No storefront, inventory, Postiz, or external service was modified."
   });
 
   state.pendingDecision = null;
-  state.meta.operationalStatus = "ADAPTED_STABLE";
-  state.meta.octopusState = "SYNCHRONIZED";
+  state.meta.operationalStatus = "SIMULATION_ONLY";
+  state.meta.octopusState = "SIMULATION_COMPLETE";
 
   return state;
 }
@@ -451,7 +451,7 @@ const server = http.createServer((req, res) => {
   if ((pathname === "/api/chaos/strawberry-shortage" || pathname === "/api/rehearse/chaos") && req.method === "POST") {
     const updated = injectStrawberryChaos();
     res.writeHead(200, { "Content-Type": "application/json" });
-    res.end(JSON.stringify({ ok: true, state: updated, message: "Rehearsal disruption triggered: Strawberry shortage propagated through Neo4j graph." }));
+    res.end(JSON.stringify({ ok: true, state: updated, message: "Local rehearsal fixture generated; no Neo4j query or inventory change occurred." }));
     return;
   }
 
