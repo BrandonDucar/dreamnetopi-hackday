@@ -204,7 +204,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
           <div class="graph-trace-box">
             <div class="graph-trace-title">
-              <span>🕸️</span> Neo4j Causal Graph Trace (${dec.consequenceTraced.graphNodesEvaluated} Nodes Evaluated)
+              <span>🕸️</span> Example dependency map (${dec.consequenceTraced.fixtureNodesReferenced} fixture nodes; no Neo4j query executed)
             </div>
             <div class="consequence-timeline">
               ${dec.consequenceTraced.affectedEntities.map((step, idx) => `
@@ -222,8 +222,8 @@ document.addEventListener("DOMContentLoaded", async () => {
               <div class="diff-offer-title">${dec.diff.oldBundle}</div>
               <div class="diff-metrics">
                 <div>Price: $${dec.diff.oldPrice.toFixed(2)}</div>
-                <div>Status: Strawberry supply deficit locks market booth</div>
-                <div>Social: 5 Postiz drafts referencing unavailable strawberries</div>
+                <div>Demo scenario: strawberry unavailable; no inventory system was read or updated</div>
+                <div>Proposed campaign copy references unavailable strawberries; not sent</div>
               </div>
             </div>
 
@@ -232,9 +232,9 @@ document.addEventListener("DOMContentLoaded", async () => {
               <div class="diff-offer-title">${dec.diff.newBundle}</div>
               <div class="diff-metrics">
                 <div>New Price: $${dec.diff.newPrice.toFixed(2)} (${dec.diff.newOffer.grossMargin} Margin)</div>
-                <div>Customer Safety: 20 Online orders 100% protected first</div>
-                <div>Social: 5 Postiz drafts pivoted to Swicy Mango Tajín ASMR</div>
-                <div>Revenue Lift: +$312.40 projected booth contribution margin</div>
+                <div>Illustrative rule: prioritize example preorders; no live order data was read</div>
+                <div>Proposed campaign copy pivots to Swicy Mango Tajín; not sent</div>
+                <div>Illustrative scenario only; not a measured forecast</div>
               </div>
             </div>
           </div>
@@ -343,7 +343,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       appState = data.state;
       renderAll();
       switchTab("tab-decisions");
-      showToast("🕸️ Neo4j Graph traced 18 causal impacts. Review diff!", "chaos");
+      showToast("🕸️ Local rehearsal fixture generated; no Neo4j query or live inventory check was made.", "chaos");
     } catch (err) {
       console.error(err);
     }
