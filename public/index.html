@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Dreamnetiopi — Your Business, Coordinated | AI Operations Crew & Rehearsal Simulator</title>
-  <meta name="description" content="When plans change, your whole team knows what happens next. Turn voice briefs into approved storefront updates, 5-platform social campaigns, and verified operational execution.">
+  <meta name="description" content="A local merchant-operations rehearsal prototype. All integrations are simulated; no provider calls or external actions are performed.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Outfit:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -20,6 +20,7 @@
   <link rel="apple-touch-icon" href="icon.svg">
 </head>
 <body>
+  <div role="status" aria-live="polite" style="position:sticky;top:0;z-index:9999;padding:10px 16px;text-align:center;background:#7c2d12;color:#fff;font-weight:700;font-size:13px;letter-spacing:.02em;">SIMULATION ONLY — Provider APIs are not connected. Agent messages, device states, cloud telemetry, approvals, inventory, orders and receipts are local fixtures. No external actions are performed.</div>
   <div class="app-layout">
     <!-- Top Global Header -->
     <header class="app-header" id="app-header">
@@ -57,7 +58,7 @@
       <!-- Header Actions -->
       <div class="header-actions">
         <button class="btn btn-clean-compute" id="btn-crusoe-telemetry" title="Crusoe Cloud Energy-First Clean Compute ($5,000 Prize Category)">
-          <span class="eco-pulse">🌱</span> Crusoe Clean Compute: <strong id="header-carbon-stat">98.4% Clean • 2.44 kg CO2e Mitigated</strong>
+          <span class="eco-pulse">🌱</span> Local Compute Demo: <strong id="header-carbon-stat">Not connected · simulation only</strong>
         </button>
         <a href="/slides" class="btn btn-outline" style="text-decoration:none;" title="Interactive Screen-by-Screen Pitch Deck">
           <span class="icon">🖼️</span> Pitch Deck (Slides)
@@ -119,8 +120,8 @@
       </button>
       <button class="nav-tab" data-tab="tab-crusoe" id="nav-btn-crusoe">
         <span class="tab-icon">🌱</span>
-        <span class="tab-label">Crusoe Clean Compute</span>
-        <span class="tab-sub">Low-Carbon GPU Ops ($5k)</span>
+        <span class="tab-label">Local Compute Simulation</span>
+        <span class="tab-sub">Local CPU demo · no provider connection</span>
       </button>
       <button class="nav-tab" data-tab="tab-postiz" id="nav-btn-postiz">
         <span class="tab-icon">📢</span>
@@ -354,10 +355,10 @@
         <div class="pane-header">
           <div class="pane-title-group">
             <h1 class="pane-title">🌱 Crusoe Cloud Clean Compute Cockpit ($5,000 Cash Prize Track)</h1>
-            <p class="pane-desc">Energy-first AI infrastructure. All batch simulations, Monte Carlo variance runs, and Postiz video rendering execute on stranded flare gas & geothermal clean energy.</p>
+            <p class="pane-desc">Local CPU demonstration only. No Crusoe API, GPU cluster, energy telemetry, or carbon accounting is connected or verified.</p>
           </div>
           <button class="btn btn-clean-compute" id="btn-run-crusoe-sim">
-            <span class="icon">⚡</span> Run Monte Carlo Simulation on Crusoe A100
+            <span class="icon">⚡</span> Run Local Monte Carlo Simulation
           </button>
         </div>
 
@@ -365,15 +366,15 @@
         <div class="crusoe-metrics-grid">
           <div class="metric-card card-eco">
             <div class="metric-icon">🌱</div>
-            <div class="metric-value" id="crusoe-clean-rating">98.4%</div>
-            <div class="metric-label">Clean Energy Index (Carbon Negative)</div>
+            <div class="metric-value" id="crusoe-clean-rating">N/A</div>
+            <div class="metric-label">Provider energy data unavailable</div>
             <div class="metric-sub">Crusoe Digital Energy Rockies-1</div>
           </div>
           <div class="metric-card card-eco">
             <div class="metric-icon">📉</div>
-            <div class="metric-value" id="crusoe-carbon-mitigated">2.44 kg</div>
+            <div class="metric-value" id="crusoe-carbon-mitigated">Not measured</div>
             <div class="metric-label">CO2e Emissions Mitigated</div>
-            <div class="metric-sub">Zero-carbon operational footprint</div>
+            <div class="metric-sub">No carbon measurement or verification</div>
           </div>
           <div class="metric-card card-eco">
             <div class="metric-icon">🔥</div>
