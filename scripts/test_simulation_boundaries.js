@@ -78,6 +78,11 @@ async function main() {
   assert.equal(plaud.body.device.hardwareConnected, false);
   assert.equal(plaud.body.device.providerApiCalled, false);
 
+  const bandProof = await request('GET', '/api/run-band-proof');
+  assert.equal(bandProof.body.mode, 'SIMULATION');
+  assert.equal(bandProof.body.externalProviderCallsMade, false);
+  assert.equal(bandProof.body.proofTrail.bandProtocol.quorumVerified, false);
+
   const graph = await request('GET', '/api/neo4j/graph');
   assert.equal(graph.body.mode, 'SIMULATION');
   assert.equal(graph.body.queryExecuted, false);
