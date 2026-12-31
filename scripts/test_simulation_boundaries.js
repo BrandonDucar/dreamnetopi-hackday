@@ -1,0 +1,85 @@
+const assert = require('node:assert/strict');
+const http = require('node:http');
+
+const PORT = Number(process.env.PORT || 4242);
+
+function request(method, path, payload) {
+  return new Promise((resolve, reject) => {
+    const req = http.request({
+      hostname: '127.0.0.1',
+      port: PORT,
+      path,
+      method,
+      headers: payload ? { 'Content-Type': 'application/json' } : {}
+    }, (res) => {
+      let body = '';
+      res.on('data', chunk => { body += chunk; });
+      res.on('end', () => {
+        try {
+          resolve({ status: res.statusCode, body: body ? JSON.parse(body) : null });
+        } catch (error) {
+          reject(new Error(`${method} ${path} returned invalid JSON: ${error.message}`));
+        }
+      });
+    });
+    req.on('error', reject);
+    if (payload) req.write(JSON.stringify(payload));
+    req.end();
+  });
+}
+
+async function main() {
+  const state = await request('GET', '/api/state');
+  assert.equal(state.status, 200);
+  assert.equal(state.body.mode, 'SIMULATION');
+  assert.equal(state.body.externalProviderCallsMade, false);
+
+  const crusoe = await request('GET', '/api/crusoe/status');
+  assert.equal(crusoe.body.mode, 'SIMULATION');
+  assert.equal(crusoe.body.connected, false);
+  assert.equal(crusoe.body.providerApiCalled, false);
+  assert.equal(crusoe.body.telemetry, null);
+
+  const localCompute = await request('POST', '/api/crusoe/simulate', { type: 'CI_LOCAL_DEMO' });
+  assert.equal(localCompute.body.mode, 'SIMULATION');
+  assert.equal(localCompute.body.externalProviderCallMade, false);
+  assert.equal(localCompute.body.job.executionMode, 'LOCAL_SIMULATION');
+  assert.equal(localCompute.body.job.iterations, 1000);
+  assert.equal(Object.hasOwn(localCompute.body.job, 'proofHash'), false);
+  assert.equal(Object.hasOwn(localCompute.body.job, 'carbonMitigatedKg'), false);
+
+  const plaud = await request('GET', '/api/plaud/status');
+  assert.equal(plaud.body.device.mode, 'SIMULATION');
+  assert.equal(plaud.body.device.hardwareConnected, false);
+  assert.equal(plaud.body.device.providerApiCalled, false);
+
+  const band = await request('GET', '/api/band/room');
+  assert.equal(band.body.mode, 'SIMULATION');
+  assert.equal(band.body.externalProviderCallsMade, false);
+  assert.equal(band.body.duploCloudProof.verified, false);
+  assert.equal(band.body.crusoeProof.carbonMitigatedKg, null);
+
+  const wholesale = await request('POST', '/api/wholesale/accept', { quoteId: 'CI-SIMULATION-ONLY' });
+  assert.equal(wholesale.body.mode, 'SIMULATION');
+  assert.equal(wholesale.body.status, 'SIMULATED_ACCEPTANCE');
+  assert.equal(wholesale.body.inventoryLocked, false);
+  assert.equal(wholesale.body.stripeInvoiceUrl, null);
+  assert.equal(wholesale.body.shopifyDraftOrderId, null);
+
+  await request('POST', '/api/rehearse/chaos', { crisis: 'STRAWBERRY_DEPLETED' });
+  const approval = await request('POST', '/api/approve', { signature: 'CI-LOCAL-ONLY' });
+  assert.equal(approval.body.state.mode, 'SIMULATION');
+  assert.match(approval.body.message, /No storefront update or Postiz broadcast was executed/);
+  assert.equal(approval.body.state.postizCampaign.status, 'SIMULATION_ONLY');
+  assert.equal(
+    approval.body.state.commitments.find(item => item.id === 'COM-03').status,
+    'SIMULATED'
+  );
+
+  console.log('Simulation boundary checks passed. No provider calls or external writes were made.');
+}
+
+main().catch(error => {
+  console.error(error);
+  process.exitCode = 1;
+});
