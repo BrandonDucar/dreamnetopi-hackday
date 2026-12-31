@@ -1,4 +1,4 @@
-# Dreamnetiopi
+# DreamNet Merchant Operations Rehearsal
 
 **A merchant-operations rehearsal prototype: turn a disruption into a reviewed response.**
 
@@ -30,8 +30,9 @@ Earlier README copy presented cost, latency, margin, cloud telemetry, and
 provider-receipt claims without a reproducible evidence bundle. Those claims
 have been removed. This project makes no food-safety certification, FDA
 compliance, zero-carbon, profitability, or hallucination-elimination guarantee.
-Some prototype UI and script labels still require the same cleanup; treat them
-as simulation output until independently verified.
+The public UI and local API now label these paths as simulation. CI asserts that
+provider calls and external actions are not represented as executed. Treat all
+fixtures as simulation output until independently verified.
 
 ## Inspect And Run Locally
 
