@@ -109,28 +109,34 @@ function processAudioStream(presetKey = "INVENTORY_COUNT", customText = null) {
   const transcriptText = customText || preset.rawTranscript;
 
   const result = {
-    receiptId: "PLAUD-REC-" + Date.now().toString(36).toUpperCase(),
+    mode: "SIMULATION",
+    providerApiCalled: false,
+    simulationId: "SIM-PLAUD-" + Date.now().toString(36).toUpperCase(),
+    source: "PREWRITTEN_TRANSCRIPT_FIXTURE",
     device: DEVICE_STATUS,
-    timestamp: new Date().toISOString(),
+    simulatedAt: new Date().toISOString(),
     audio: {
-      fileName: preset.sampleAudio,
-      durationSeconds: 42,
-      sampleRateHz: 48000,
-      channels: "Stereo (Dual MEMS Beamforming)"
+      fileName: null,
+      durationSeconds: null,
+      sampleRateHz: null,
+      channels: null
     },
     transcription: {
       text: transcriptText,
-      speaker: preset.speaker,
-      confidence: preset.acousticConfidence,
-      language: "en-US",
-      engine: "Plaud Whisper Large v3 Turbo + Acoustic Noise Canceling"
+      speaker: null,
+      confidence: null,
+      language: null,
+      engine: "not run — prewritten transcript fixture"
     },
     entities: preset.extractedEntities,
+    entitiesSource: "SYNTHETIC_FIXTURE",
     handoff: {
+      mode: "SIMULATION",
       targetRoom: "pier48-rush",
-      neo4jSync: "AUTO_APPLIED",
-      bandMentionReady: true
-    }
+      neo4jSync: "NOT_EXECUTED",
+      bandMentionReady: false
+    },
+    notice: "No microphone, Plaud device, transcription provider, Neo4j database, or Band service was used."
   };
 
   return result;
