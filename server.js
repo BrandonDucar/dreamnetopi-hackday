@@ -20,14 +20,14 @@ const INITIAL_STATE = {
     activeView: "today"
   },
   octoArms: [
-    { armId: 1, name: "Voice Ingestion", sponsor: "Plaud AI", status: "ONLINE", icon: "🎙️", desc: "Transcribing founder voice memos into structured briefs" },
-    { armId: 2, name: "Local Intelligence", sponsor: "Brave Search API", status: "ONLINE", icon: "🦁", desc: "Real-time weather, crowd forecast & vendor roster" },
-    { armId: 3, name: "Market Trends", sponsor: "Similarweb", status: "ONLINE", icon: "📈", desc: "Tracking trending confection keywords in Palm Beach" },
-    { armId: 4, name: "Causal Graph", sponsor: "Neo4j", status: "ONLINE", icon: "🕸️", desc: "Evaluating 18-node dependency network in real-time" },
-    { armId: 5, name: "Copy Engine", sponsor: "OpenRouter", status: "ONLINE", icon: "⚡", desc: "Routing tailored voice copy via Claude 3.5 Sonnet" },
-    { armId: 6, name: "Agent Quorum", sponsor: "Band Protocol", status: "ONLINE", icon: "🛡️", desc: "2-of-2 Agent consensus on pricing & margin guardrails" },
-    { armId: 7, name: "Storefront Sync", sponsor: "Merge.dev + Vultr", status: "ONLINE", icon: "🔗", desc: "Shopify + Square sync with global CDN edge check" },
-    { armId: 8, name: "Human TasteGate", sponsor: "Nebius AI + UserTesting", status: "ONLINE", icon: "👅", desc: "Quality tone score 9.8/10 + simulated buyer validation" }
+    { armId: 1, name: "Voice Ingestion", sponsor: "Plaud AI", status: "SIMULATED", icon: "🎙️", desc: "Prewritten transcript fixture; no microphone or Plaud API connected" },
+    { armId: 2, name: "Local Intelligence", sponsor: "Brave Search API", status: "SIMULATED", icon: "🦁", desc: "No search, weather, or crowd data API called" },
+    { armId: 3, name: "Market Trends", sponsor: "Similarweb", status: "SIMULATED", icon: "📈", desc: "No live analytics or trend source connected" },
+    { armId: 4, name: "Causal Graph", sponsor: "Neo4j", status: "SIMULATED", icon: "🕸️", desc: "Static dependency fixture; no Neo4j query executed" },
+    { armId: 5, name: "Copy Engine", sponsor: "OpenRouter", status: "SIMULATED", icon: "⚡", desc: "Prewritten copy fixture; no model API call made" },
+    { armId: 6, name: "Agent Quorum", sponsor: "Band Protocol", status: "SIMULATED", icon: "🛡️", desc: "Local quorum illustration; no external consensus verified" },
+    { armId: 7, name: "Storefront Sync", sponsor: "Merge.dev + Vultr", status: "SIMULATED", icon: "🔗", desc: "No Shopify, Square, Merge, or CDN API call made" },
+    { armId: 8, name: "Human TasteGate", sponsor: "Nebius AI + UserTesting", status: "SIMULATED", icon: "👅", desc: "No model evaluation or human panel feedback collected" }
   ],
   inventory: [
     {
