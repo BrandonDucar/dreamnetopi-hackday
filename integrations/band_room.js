@@ -8,7 +8,7 @@
  * 3. @offer-desk powered by OpenRouter (model: openrouter/anthropic/claude-3.5-sonnet)
  * 4. Neo4j substitute path: (:SKU {name:'strawberry', stock:0})-[:SUBSTITUTE]->(:SKU {name:'mango'})
  * 5. @campaign-desk draft via OpenRouter (model: openrouter/meta-llama/llama-3.1-70b-instruct)
- * 6. DuploCloud human gate approval link: /approve
+ * 6. Local demo approval route: /approve (not a DuploCloud integration)
  */
 
 const fs = require('fs');
