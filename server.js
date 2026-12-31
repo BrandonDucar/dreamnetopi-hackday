@@ -232,7 +232,7 @@ function injectStrawberryChaos() {
       handle: "Coastal Freeze Co.",
       type: "Community Event Post",
       characterLimit: 5000,
-      content: "🚨 Menu Update for Saturday's Jupiter GreenMarket! We've pivoted our featured bundle to the fan-favorite Swicy Mango Tajín & Galaxy Crunch Star-Pack ($19.99). All online orders are 100% protected and ready for pickup!",
+      content: "DEMO SCENARIO ONLY: Proposed menu update to the Swicy Mango Tajín & Galaxy Crunch Star-Pack ($19.99). Example preorders are prioritized in this simulation; no live orders or pickup readiness were checked.",
       media: "swicy_bundle_facebook.webp",
       tasteGateScore: 9.7,
       status: "REVISED_PENDING_APPROVAL"
