@@ -658,13 +658,17 @@ const server = http.createServer((req, res) => {
     res.writeHead(200, { "Content-Type": "application/json" });
     res.end(JSON.stringify({
       ok: true,
+      mode: "SIMULATION",
+      externalProviderCallsMade: false,
+      notice: "This is a local rehearsal summary, not a provider execution proof or cryptographic receipt.",
       timestamp: new Date().toISOString(),
       room: state.room,
       peers: state.peers,
       proofTrail: {
         bandProtocol: {
           room: state.room,
-          quorumVerified: "2-of-2 Agent Quorum PASS",
+          status: "SIMULATION_ONLY",
+          quorumVerified: false,
           governanceModel: state.governanceModel
         },
         openRouter: state.openRouterProof,
