@@ -55,6 +55,12 @@ async function main() {
   assert.equal(plaud.body.device.hardwareConnected, false);
   assert.equal(plaud.body.device.providerApiCalled, false);
 
+  const graph = await request('GET', '/api/neo4j/graph');
+  assert.equal(graph.body.mode, 'SIMULATION');
+  assert.equal(graph.body.queryExecuted, false);
+  assert.equal(graph.body.causalProof.queryExecuted, false);
+  assert.deepEqual(graph.body.causalProof.affectedEntities, []);
+
   const voice = await request('POST', '/api/voice-brief', { text: 'fixture test only' });
   assert.equal(voice.body.mode, 'SIMULATION');
   assert.equal(voice.body.providerApiCalled, false);
