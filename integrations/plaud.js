@@ -1,5 +1,5 @@
 /**
- * Plaud AI Embedded SDK & Transcription Engine Integration
+ * Local Plaud NotePin S demo fixtures. No device, SDK, or provider is connected.
  * The AI Conference Hack Day 2026 — Pier 48 Shed B, San Francisco
  * 
  * Hardware Target: Plaud NotePin S (Wearable magnetic pin/pendant)
@@ -17,14 +17,17 @@ const fs = require('fs');
 const path = require('path');
 
 const DEVICE_STATUS = {
-  deviceName: "Plaud NotePin S",
-  hardwareId: "PLAUD-NP-88392",
-  firmwareVersion: "v2.4.1-embedded",
-  connection: "BLE 5.3 (Active)",
-  batteryLevel: "94%",
-  storageUsed: "1.2 GB / 64 GB",
-  micStatus: "Dual MEMS Array (Noise-Canceling Active)",
-  lastSyncTime: new Date().toISOString()
+  mode: "SIMULATION",
+  hardwareConnected: false,
+  providerApiCalled: false,
+  deviceName: "Plaud NotePin S (example fixture)",
+  hardwareId: null,
+  firmwareVersion: null,
+  connection: "NOT CONNECTED — simulated fixture only",
+  batteryLevel: null,
+  storageUsed: null,
+  micStatus: "No hardware detected",
+  lastSyncTime: null
 };
 
 // 4 Pre-Configured Operational Voice Presets for Food Makers
