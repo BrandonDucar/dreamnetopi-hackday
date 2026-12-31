@@ -2,7 +2,7 @@
  * Dreamnetiopi Sponsor Tool Integration Suite
  * The AI Conference Hack Day 2026 — Pier 48, San Francisco
  * 
- * 12 Sponsors meaningfully integrated into the operating lifecycle:
+ * 12 sponsor-shaped local fixtures; no sponsor API, account, or live integration is connected.
  * 1. Crusoe Cloud (Foundation): High-performance GPU orchestration runner
  * 2. DuploCloud (Core): Automated cloud infrastructure and blueprint deployment
  * 3. Plaud AI (Core): Audio voice-note ingestion & founder intent parsing
@@ -23,7 +23,7 @@ const sponsors = {
     name: "Crusoe Cloud",
     tier: "Foundation",
     role: "Campaign Orchestration Runner & Low-Carbon Compute",
-    status: "ACTIVE",
+    status: "SIMULATED",
     endpoint: "https://api.crusoecloud.com/v1/workloads/dreamnetiopi",
     instanceType: "l40s-48gb.1x",
     carbonIndex: "98.4% Clean Energy Powered",
@@ -41,7 +41,7 @@ const sponsors = {
     name: "DuploCloud DevKit",
     tier: "Core",
     role: "DevOps Automation & Cloud Governance",
-    status: "VERIFIED",
+    status: "SIMULATED",
     repo: "https://github.com/duplocloud/devkit",
     serviceBlueprint: "dreamnetiopi-retail-ops-v1.4",
     complianceChecks: ["SOC2 Type II", "PCI-DSS Level 1 Storefront Guard", "Container Isolation"],
@@ -58,7 +58,7 @@ const sponsors = {
     name: "Plaud AI",
     tier: "Core",
     role: "Voice Brief Ingestion & Intent Parsing",
-    status: "READY",
+    status: "SIMULATED",
     sdk: "Plaud Embedded SDK / npx skills add Plaud-AI",
     docs: "https://docs.plaud.ai",
     transcribeVoiceBrief: (audioBuffer) => ({
@@ -80,7 +80,7 @@ const sponsors = {
     name: "Neo4j Graph Database",
     tier: "Core",
     role: "Causal Dependency Graph & Consequence Propagation",
-    status: "READY",
+    status: "SIMULATED",
     repo: "https://github.com/MacklinEngineering/Hackathon_Starter_Repo_Benefits_Of_Neo4j",
     nodesCount: 18,
     relationshipsCount: 26,
@@ -110,7 +110,7 @@ const sponsors = {
     name: "OpenRouter Unified API",
     tier: "Core",
     role: "Multi-Model Intelligent Copy & Voice Adaptation",
-    status: "ACTIVE",
+    status: "SIMULATED",
     modelsInUse: ["anthropic/claude-3.5-sonnet", "google/gemini-1.5-pro", "meta-llama/llama-3.1-70b-instruct"],
     routeRequest: (prompt, platform) => ({
       selectedModel: platform === "tiktok" ? "meta-llama/llama-3.1-70b-instruct" : "anthropic/claude-3.5-sonnet",
@@ -126,7 +126,7 @@ const sponsors = {
     name: "Similarweb Digital Intelligence",
     tier: "Core",
     role: "Market Trend & Local Demand Intelligence MCP",
-    status: "ACTIVE",
+    status: "SIMULATED",
     mcpSetup: "https://docs.similarweb.com/api-v5/similarweb-mcp/mcp-setup",
     fetchSnackTrends: () => ({
       region: "Palm Beach County / South Florida",
@@ -144,7 +144,7 @@ const sponsors = {
     name: "Vultr Automated Edge Infrastructure",
     tier: "Core",
     role: "Global CDN & Real-Time Checkout Link Verification",
-    status: "VERIFIED",
+    status: "SIMULATED",
     docs: "https://vultr.com",
     verifyStorefrontLinks: () => ({
       edgeLocationsChecked: ["MIA (Miami)", "ATL (Atlanta)", "DFW (Dallas)", "EWR (New Jersey)", "SFO (San Francisco)", "FRA (Frankfurt)"],
@@ -161,7 +161,7 @@ const sponsors = {
     name: "Band Interaction Layer",
     tier: "Core",
     role: "Multi-Peer Agent Quorum & Governance Guardrails",
-    status: "VERIFIED",
+    status: "SIMULATED",
     guide: "https://www.band.ai/hacker-guide",
     verifyQuorum: (proposal) => ({
       quorumRequired: 2,
@@ -179,7 +179,7 @@ const sponsors = {
     name: "Merge Unified API",
     tier: "Spark",
     role: "Multi-Platform Commerce Sync (Shopify + Square POS)",
-    status: "ACTIVE",
+    status: "SIMULATED",
     docs: "https://www.merge.dev",
     syncInventoryState: () => ({
       shopifyStore: "coastal-freeze-direct.myshopify.com",
@@ -195,7 +195,7 @@ const sponsors = {
     name: "Nebius AI Studio",
     tier: "Spark",
     role: "High-Performance GPU Quality & TasteGate Audit",
-    status: "VERIFIED",
+    status: "SIMULATED",
     gpuType: "H100 NVL Cloud Cluster",
     auditContent: (text) => ({
       model: "nebius-deepseek-eval-v2",
@@ -211,7 +211,7 @@ const sponsors = {
     name: "Brave Search API",
     tier: "Spark",
     role: "Local Event & Real-Time Context LLM Enrichment",
-    status: "ACTIVE",
+    status: "SIMULATED",
     docs: "https://api-dashboard.search.brave.com/documentation/services/llm-context",
     getMarketContext: () => ({
       query: "Jupiter GreenMarket Riverwalk Saturday hours vendor attendance weather",
@@ -226,7 +226,7 @@ const sponsors = {
     name: "UserTesting MCP",
     tier: "Spark",
     role: "Human-in-the-Loop Simulated Feedback & Offer Validation",
-    status: "READY",
+    status: "SIMULATED",
     fetchCustomerSentiment: () => ({
       sampleSize: 120,
       persona: "Artisan Market & Gourmet Snack Shoppers",
