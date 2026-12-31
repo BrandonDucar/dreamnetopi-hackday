@@ -8,6 +8,8 @@ const PORT = process.env.PORT || 4242;
 
 // Coastal Freeze Co. Real Inventory & Base Offer
 const INITIAL_STATE = {
+  mode: "SIMULATION",
+  externalProviderCallsMade: false,
   meta: {
     businessName: "Coastal Freeze Co.",
     tagline: "Ultra-Sublimated Artisan Confections & Fruit Crisps",
@@ -277,12 +279,12 @@ function injectStrawberryChaos() {
       ]
     },
     crusoeProof: {
-      cluster: "Crusoe Rockies-1 Clean Data Center",
-      instance: crusoeSim.job.instance,
+      mode: "SIMULATION",
+      verified: false,
+      providerApiCalled: false,
+      simulationId: crusoeSim.job.simulationId,
       iterations: crusoeSim.job.iterations,
-      carbonMitigatedKg: crusoeSim.job.carbonMitigatedKg,
-      proofHash: crusoeSim.job.proofHash,
-      durationSec: crusoeSim.job.durationSec
+      localRuntimeMs: crusoeSim.job.durationMs
     },
     bandQuorumProof: {
       room: "pier48-rush",
@@ -313,8 +315,8 @@ function approveDecision() {
   const { newOffer, revisedChannels } = state.pendingDecision.diff;
 
   state.currentOffer = newOffer;
-  state.postizCampaign.channels = revisedChannels.map(c => ({ ...c, status: "APPROVED_FOR_POSTIZ" }));
-  state.postizCampaign.status = "APPROVED";
+  state.postizCampaign.channels = revisedChannels.map(c => ({ ...c, status: "SIMULATED_APPROVAL_ONLY" }));
+  state.postizCampaign.status = "SIMULATION_ONLY";
 
   const com2 = state.commitments.find(c => c.id === "COM-02");
   if (com2) {
@@ -324,14 +326,14 @@ function approveDecision() {
 
   const com3 = state.commitments.find(c => c.id === "COM-03");
   if (com3) {
-    com3.task = "Broadcast Swicy Cosmic Star-Pack across 5 platforms via Postiz";
-    com3.status = "DISPATCHED";
-    com3.verifiedBy = "Postiz API Live Queue (Token #PSTZ-9921)";
+    com3.task = "Preview a 5-platform campaign; no external post is sent";
+    com3.status = "SIMULATED";
+    com3.verifiedBy = "Local simulation only; no Postiz API call";
   }
 
   state.history.unshift({
     event: `${new Date().toLocaleTimeString()} - Strawberry Shortage Pivot Approved`,
-    description: `Swapped hero offer to Swicy Cosmic Star-Pack ($19.99, +80.6% margin). Re-routed packaging tray task COM-02. Staged Postiz broadcast to 5 channels. Protected 100% of online preorder commitments.`
+    description: "Local rehearsal state updated only. No storefront, inventory, Postiz, or external service was modified."
   });
 
   state.pendingDecision = null;
@@ -454,7 +456,7 @@ const server = http.createServer((req, res) => {
   if ((pathname === "/api/decision/approve" || pathname === "/api/approve") && req.method === "POST") {
     const updated = approveDecision();
     res.writeHead(200, { "Content-Type": "application/json" });
-    res.end(JSON.stringify({ ok: true, state: updated, message: "Consequence diff approved! Storefront updated, Postiz 5-platform broadcast scheduled." }));
+    res.end(JSON.stringify({ ok: true, state: updated, message: "Simulation state updated. No storefront update or Postiz broadcast was executed." }));
     return;
   }
 
@@ -554,10 +556,12 @@ const server = http.createServer((req, res) => {
       res.end(JSON.stringify({
         ok: true,
         quoteId,
-        status: "ACCEPTED",
-        inventoryLocked: true,
-        stripeInvoiceUrl: "https://buy.stripe.com/test_coastal_freeze_b2b_sample",
-        shopifyDraftOrderId: "DRAFT-88219"
+        mode: "SIMULATION",
+        status: "SIMULATED_ACCEPTANCE",
+        inventoryLocked: false,
+        stripeInvoiceUrl: null,
+        shopifyDraftOrderId: null,
+        message: "No order, invoice, or inventory reservation was created."
       }));
     });
     return;
