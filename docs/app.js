@@ -637,7 +637,7 @@ document.addEventListener("DOMContentLoaded", async () => {
           } else if (msg.receipt.humanGateStatus) {
             receiptHtml = `
               <div class="band-receipt-bar">
-                <span class="receipt-pill receipt-duplo">🛡️ DuploCloud Signature: ${msg.receipt.signatureDigest.slice(0, 24)}...</span>
+                <span class="receipt-pill receipt-duplo">🛡️ ${msg.receipt.signatureDigest ? "Signature: " + msg.receipt.signatureDigest.slice(0, 24) + "..." : "Simulation only — no signature issued"}</span>
                 <span class="receipt-pill receipt-duplo">Status: ${msg.receipt.humanGateStatus}</span>
               </div>
             `;
