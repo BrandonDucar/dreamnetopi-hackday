@@ -24,15 +24,19 @@ const sponsors = {
     tier: "Foundation",
     role: "Campaign Orchestration Runner & Low-Carbon Compute",
     status: "SIMULATED",
-    endpoint: "https://api.crusoecloud.com/v1/workloads/dreamnetiopi",
+    endpoint: null,
     instanceType: "l40s-48gb.1x",
-    carbonIndex: "98.4% Clean Energy Powered",
+    carbonIndex: "NOT MEASURED — provider not connected",
     runTelemetry: () => ({
-      jobId: "CRU-" + Math.floor(100000 + Math.random() * 900000),
-      computeLatencyMs: 12.4,
-      gpuUtilization: "34%",
-      cleanPowerVerified: true,
-      timestamp: new Date().toISOString()
+      mode: "SIMULATION",
+      providerConnected: false,
+      providerApiCalled: false,
+      jobId: null,
+      computeLatencyMs: null,
+      gpuUtilization: null,
+      cleanPowerVerified: false,
+      timestamp: null,
+      notice: "No Crusoe account, workload, or clean-energy telemetry is connected."
     })
   },
 
