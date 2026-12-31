@@ -573,6 +573,10 @@ const server = http.createServer((req, res) => {
     const causal = sponsors.neo4j.queryCausalImpact("SKU-STRAWBERRY");
     res.writeHead(200, { "Content-Type": "application/json" });
     res.end(JSON.stringify({
+      mode: "SIMULATION",
+      graphSource: "STATIC_FIXTURE",
+      queryExecuted: false,
+      notice: "This graph is an illustrative fixture. No Neo4j database or query was used.",
       nodes: [
         { id: "SKU-STRAWBERRY", label: "SKU: Strawberry Slices", group: "inventory", color: "#ff4466" },
         { id: "SKU-MANGO", label: "SKU: Swicy Mango Tajín", group: "inventory", color: "#ffa500" },
