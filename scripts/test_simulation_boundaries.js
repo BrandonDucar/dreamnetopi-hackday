@@ -58,6 +58,9 @@ async function main() {
   assert.equal(state.status, 200);
   assert.equal(state.body.mode, 'SIMULATION');
   assert.equal(state.body.externalProviderCallsMade, false);
+  assert.equal(state.body.meta.operationalStatus, 'SIMULATION_ONLY');
+  assert.ok(state.body.octoArms.every(arm => arm.status === 'SIMULATED'));
+  assert.ok(state.body.sponsors.every(sponsor => sponsor.status === 'SIMULATED'));
 
   const crusoe = await request('GET', '/api/crusoe/status');
   assert.equal(crusoe.body.mode, 'SIMULATION');
