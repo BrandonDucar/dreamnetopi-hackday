@@ -2,6 +2,7 @@ const assert = require('node:assert/strict');
 const http = require('node:http');
 const fs = require('node:fs');
 const path = require('node:path');
+const sponsors = require('../integrations/sponsors');
 
 const PORT = Number(process.env.PORT || 4242);
 
@@ -31,6 +32,28 @@ function request(method, path, payload) {
 }
 
 async function main() {
+  const sponsorChecks = [
+    sponsors.crusoe.runTelemetry(),
+    sponsors.duplocloud.getBlueprintStatus(),
+    sponsors.plaud.transcribeVoiceBrief(),
+    sponsors.neo4j.queryCausalImpact('SKU-STRAWBERRY'),
+    sponsors.openrouter.routeRequest('example', 'web'),
+    sponsors.similarweb.fetchSnackTrends(),
+    sponsors.vultr.verifyStorefrontLinks(),
+    sponsors.band.verifyQuorum({ id: 'fixture' }),
+    sponsors.merge.syncInventoryState(),
+    sponsors.nebius.auditContent('example'),
+    sponsors.brave.getMarketContext(),
+    sponsors.usertesting.fetchCustomerSentiment()
+  ];
+  assert.ok(sponsorChecks.every(item => item.mode === 'SIMULATION'));
+  assert.ok(sponsorChecks.every(item => item.providerCallMade === false || item.providerApiCalled === false));
+  assert.equal(sponsors.crusoe.runTelemetry().cleanPowerVerified, false);
+  assert.equal(sponsors.neo4j.queryCausalImpact('SKU-STRAWBERRY').queryExecuted, false);
+  assert.equal(sponsors.band.verifyQuorum({}).consensusReached, false);
+  assert.equal(sponsors.merge.syncInventoryState().reservedStockLock, 'NOT_LOCKED');
+  assert.equal(sponsors.vultr.verifyStorefrontLinks().httpStatus, null);
+
   const state = await request('GET', '/api/state');
   assert.equal(state.status, 200);
   assert.equal(state.body.mode, 'SIMULATION');
