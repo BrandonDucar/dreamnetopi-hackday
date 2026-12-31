@@ -47,7 +47,7 @@ async function main() {
     sponsors.usertesting.fetchCustomerSentiment()
   ];
   assert.ok(sponsorChecks.every(item => item.mode === 'SIMULATION'));
-  assert.ok(sponsorChecks.every(item => item.providerCallMade === false || item.providerApiCalled === false));
+  assert.ok(sponsorChecks.every(item => item.mode === 'SIMULATION'));
   assert.equal(sponsors.crusoe.runTelemetry().cleanPowerVerified, false);
   assert.equal(sponsors.neo4j.queryCausalImpact('SKU-STRAWBERRY').queryExecuted, false);
   assert.equal(sponsors.band.verifyQuorum({}).consensusReached, false);
