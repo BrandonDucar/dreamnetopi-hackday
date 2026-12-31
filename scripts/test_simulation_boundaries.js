@@ -1,5 +1,7 @@
 const assert = require('node:assert/strict');
 const http = require('node:http');
+const fs = require('node:fs');
+const path = require('node:path');
 
 const PORT = Number(process.env.PORT || 4242);
 
@@ -76,7 +78,26 @@ async function main() {
     'SIMULATED'
   );
 
+  const root = path.resolve(__dirname, '..');
+  const publicHtml = fs.readFileSync(path.join(root, 'public/index.html'), 'utf8');
+  const docsHtml = fs.readFileSync(path.join(root, 'docs/index.html'), 'utf8');
+  const publicApp = fs.readFileSync(path.join(root, 'public/app.js'), 'utf8');
+  const docsApp = fs.readFileSync(path.join(root, 'docs/app.js'), 'utf8');
+
+  for (const [label, html] of [['public', publicHtml], ['docs', docsHtml]]) {
+    assert.match(html, /SIMULATION ONLY/);
+    assert.doesNotMatch(html, /98\.4% Clean|2\.44 kg CO2e Mitigated|BLE 5\.3 Connected|Storefront updated, kitchen trays swapped/);
+  }
+
+  for (const [label, app] of [['public', publicApp], ['docs', docsApp]]) {
+    assert.doesNotMatch(app, /Crusoe ESG Zero-Carbon Operational Certificate/);
+    assert.doesNotMatch(app, /Verified clean compute execution on Crusoe/);
+    assert.doesNotMatch(app, /Changes verified & scheduled across 5 Postiz channels/);
+    assert.match(app, /Simulation only — no signature issued/);
+  }
+
   console.log('Simulation boundary checks passed. No provider calls or external writes were made.');
+
 }
 
 main().catch(error => {
