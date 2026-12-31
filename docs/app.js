@@ -755,100 +755,54 @@ document.addEventListener("DOMContentLoaded", async () => {
   async function renderCrusoeCockpit() {
     try {
       const res = await fetch("/api/crusoe/status");
-      const data = await res.json();
-      if (!data.telemetry) return;
-
-      const t = data.telemetry;
-      if (headerCarbonStat) {
-        headerCarbonStat.textContent = `${t.cleanEnergyRating} Clean • ${t.totalCarbonMitigatedKgCO2e} kg CO2e Mitigated`;
-      }
-      if (crusoeCleanRating) crusoeCleanRating.textContent = t.cleanEnergyRating;
-      if (crusoeCarbonMitigated) crusoeCarbonMitigated.textContent = `${t.totalCarbonMitigatedKgCO2e} kg`;
-      if (crusoeMethaneDiverted) crusoeMethaneDiverted.textContent = `${t.methaneMitigatedCubicMeters || '1.90'} m³`;
-      if (crusoeGpuType) crusoeGpuType.textContent = "A100 80GB";
-
-      if (crusoeJobsTbody && data.activeJobs) {
-        crusoeJobsTbody.innerHTML = data.activeJobs.map(j => `
-          <tr>
-            <td><code>${j.jobId}</code></td>
-            <td><strong>${j.engine || j.type}</strong></td>
-            <td>${j.instance}</td>
-            <td>${j.durationSec}s</td>
-            <td><span style="color: #6ee7b7;">🌱 ${j.powerSource}</span></td>
-            <td><strong>${j.carbonMitigatedKg} kg CO2e</strong></td>
-            <td><span class="tentacle-status-badge ${j.status === 'COMPLETED' ? 'badge-synced' : 'badge-ready'}">${j.status}</span></td>
-          </tr>
-        `).join("");
+      await res.json();
+      if (headerCarbonStat) headerCarbonStat.textContent = "Not connected · local simulation only";
+      if (crusoeCleanRating) crusoeCleanRating.textContent = "N/A";
+      if (crusoeCarbonMitigated) crusoeCarbonMitigated.textContent = "Not measured";
+      if (crusoeMethaneDiverted) crusoeMethaneDiverted.textContent = "Not measured";
+      if (crusoeGpuType) crusoeGpuType.textContent = "No provider connection";
+      if (crusoeJobsTbody) {
+        crusoeJobsTbody.innerHTML = `<tr><td colspan="7">No Crusoe jobs or provider telemetry are verified. Local simulations appear separately as demo results.</td></tr>`;
       }
     } catch (err) {
-      console.error("Crusoe telemetry fetch error:", err);
+      console.error("Simulation status fetch error:", err);
     }
   }
 
-  // Run Clean Compute Simulation on Crusoe
+  // Run a local CPU simulation; this is not a Crusoe workload.
   btnRunCrusoeSim?.addEventListener("click", async () => {
     showToast("Running 1,000 local simulation iterations; no Crusoe API call.", "info");
-    if (crusoeSimResultContainer) {
-      crusoeSimResultContainer.innerHTML = `
-        <div class="card" style="padding: 20px; text-align: center;">
-          <div style="font-size: 1.5rem; margin-bottom: 8px;">🌱 ⚡</div>
-          <div style="font-weight: 700; color: #6ee7b7;">Running locally; no provider cluster is connected...</div>
-          <div style="font-size: 0.8rem; color: #94a3b8;">Diverting flared methane to power 1,000 Monte Carlo supply yield permutations</div>
-        </div>
-      `;
-    }
-
     try {
       const res = await fetch("/api/crusoe/simulate", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ type: "MONTE_CARLO_DISRUPTION_REHEARSAL" })
+        body: JSON.stringify({ type: "LOCAL_CPU_DEMO" })
       });
       const data = await res.json();
-      if (!data.ok || !data.job) return;
-
-      const job = data.job;
-      const sum = data.summary;
-
+      if (!data.ok || !data.job) throw new Error("Local simulation did not return a result.");
+      const { job, summary } = data;
       if (crusoeSimResultContainer) {
         crusoeSimResultContainer.innerHTML = `
           <div class="esg-certificate-box">
             <div class="esg-header">
-              <div class="esg-title">
-                <span>🌱</span> Local Simulation Result — Not a Provider Receipt
-              </div>
-              <div class="esg-cert-hash">${job.simulationId}</div>
+              <div class="esg-title">Local Simulation Result — Not a Provider Receipt</div>
+              <div class="esg-cert-hash">Simulation ID: ${job.simulationId}</div>
             </div>
             <p style="font-size: 0.85rem; color: #e2e8f0; line-height: 1.4;">
-              Local CPU simulation only. No Crusoe API, GPU cluster, energy measurement, or carbon reduction was used or verified.
+              ${data.notice} No GPU cluster, clean-energy measurement, or carbon reduction is claimed.
             </p>
             <div class="esg-stats-row">
-              <div class="esg-stat-item">
-                <div class="esg-stat-label">Permutations</div>
-                <div class="esg-stat-val">${sum.permutationsSimulated} Runs</div>
-              </div>
-              <div class="esg-stat-item">
-                <div class="esg-stat-label">Optimal Pivot SKU</div>
-                <div class="esg-stat-val">${sum.bestAlternativeSKU}</div>
-              </div>
-              <div class="esg-stat-item">
-                <div class="esg-stat-label">Projected Margin</div>
-                <div class="esg-stat-val" style="color: #6ee7b7;">${sum.projectedMargin}</div>
-              </div>
-              <div class="esg-stat-item">
-                <div class="esg-stat-label">CO2e Mitigated</div>
-                <div class="esg-stat-val" style="color: #34d399;">Not measured</div>
-              </div>
+              <div class="esg-stat-item"><div class="esg-stat-label">Local Iterations</div><div class="esg-stat-val">${summary.permutationsSimulated}</div></div>
+              <div class="esg-stat-item"><div class="esg-stat-label">Local Runtime</div><div class="esg-stat-val">${summary.localRuntimeMs} ms</div></div>
+              <div class="esg-stat-item"><div class="esg-stat-label">External Provider Call</div><div class="esg-stat-val">No</div></div>
             </div>
-          </div>
-        `;
+          </div>`;
       }
-
       await renderCrusoeCockpit();
-      showToast("Local simulation completed. No provider execution or ESG certificate was generated.", "success");
+      showToast("Local simulation completed. No Crusoe job or ESG certificate was generated.", "info");
     } catch (err) {
       console.error(err);
-      showToast("Error running Crusoe simulation", "error");
+      showToast("Error running local simulation", "error");
     }
   });
 
