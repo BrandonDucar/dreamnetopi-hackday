@@ -265,17 +265,17 @@ function injectStrawberryChaos() {
   state.pendingDecision = {
     decisionId: `DEC-${Date.now().toString(36).toUpperCase()}`,
     title: "Disruption Recovery: Strawberry Inventory Depleted",
-    trigger: "Harvest Right Chamber Sensor / Batch Inspection reports strawberries unavailable for market allocation.",
+    trigger: "Demo fixture: strawberries are unavailable for this rehearsal; no sensor or batch record was read.",
     severity: "HIGH_OPPORTUNITY",
     consequenceTraced: {
-      graphNodesEvaluated: 18,
+      fixtureNodesReferenced: 18,
       affectedEntities: [
-        "Product: Jupiter Sweet Strawberry Slices (Market stock: 30 -> 0)",
-        "Customer Commitment: 20 Online Preorders Protected (12 stock assigned, 8 waitlisted priority)",
-        "Storefront Hero Offer: 'Jupiter Sunrise Duo' -> 'Swicy Cosmic Star-Pack'",
-        "Social Promotion: 5 Platform Postiz Drafts Re-written for Swicy Mango Tajín",
-        "Kitchen Task COM-02: Shift sealing trays from strawberry to Swicy Mango pouches",
-        "Projected Revenue: Increases from $387.25 to $699.65 (+80.6% gross margin lift)"
+        "Fixture scenario: strawberry market allocation changes from 30 to 0; no inventory system was queried.",
+        "Illustrative commitment rule: prioritize example preorders; no live orders were read or protected.",
+        "Proposed demo offer: 'Jupiter Sunrise Duo' -> 'Swicy Cosmic Star-Pack'; not published.",
+        "Proposed campaign copy pivots to Swicy Mango Tajín; nothing was sent to Postiz.",
+        "Proposed kitchen task: shift example sealing trays; no work order was dispatched.",
+        "Illustrative revenue scenario only; no forecast or margin was independently measured."
       ]
     },
     crusoeProof: {
@@ -288,9 +288,11 @@ function injectStrawberryChaos() {
     },
     bandQuorumProof: {
       room: "pier48-rush",
-      status: "CONSENSUS_REACHED",
+      status: "SIMULATION_ONLY",
+      verified: false,
+      providerCallMade: false,
       participatingPeers: ["@offer-desk", "@campaign-desk", "@neo4j-tracer", "@founder"],
-      approvalGate: "/approve"
+      approvalGate: "/approve (local demo route)"
     },
     diff: {
       oldBundle: state.currentOffer.name,
@@ -302,7 +304,7 @@ function injectStrawberryChaos() {
       newOffer,
       revisedChannels
     },
-    status: "PENDING_OPERATOR_APPROVAL"
+    status: "PENDING_LOCAL_REVIEW"
   };
 
   return state;
