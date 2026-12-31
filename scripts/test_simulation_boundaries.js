@@ -55,6 +55,14 @@ async function main() {
   assert.equal(plaud.body.device.hardwareConnected, false);
   assert.equal(plaud.body.device.providerApiCalled, false);
 
+  const voice = await request('POST', '/api/voice-brief', { text: 'fixture test only' });
+  assert.equal(voice.body.mode, 'SIMULATION');
+  assert.equal(voice.body.providerApiCalled, false);
+  assert.equal(voice.body.source, 'PREWRITTEN_TRANSCRIPT_FIXTURE');
+  assert.equal(voice.body.transcription.confidence, null);
+  assert.equal(voice.body.handoff.neo4jSync, 'NOT_EXECUTED');
+  assert.equal(voice.body.handoff.bandMentionReady, false);
+
   const band = await request('GET', '/api/band/room');
   assert.equal(band.body.mode, 'SIMULATION');
   assert.equal(band.body.externalProviderCallsMade, false);
