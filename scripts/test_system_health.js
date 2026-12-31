@@ -5,10 +5,10 @@ const getEndpoints = [
   { path: '/slides', expectJson: false, name: 'Pitch Deck' },
   { path: '/approve', expectJson: false, name: 'DuploCloud Approval Gate' },
   { path: '/demo', expectJson: false, name: 'Cinema Video Walkthrough' },
-  { path: '/api/state', expectJson: true, name: 'Live Merchant State' },
+  { path: '/api/state', expectJson: true, name: 'Synthetic Merchant State' },
   { path: '/api/band/room', expectJson: true, name: 'Band Room pier48-rush' },
-  { path: '/api/crusoe/status', expectJson: true, name: 'Crusoe Clean Telemetry' },
-  { path: '/api/plaud/status', expectJson: true, name: 'Plaud NotePin S Status' },
+  { path: '/api/crusoe/status', expectJson: true, name: 'Crusoe Simulation Status' },
+  { path: '/api/plaud/status', expectJson: true, name: 'Plaud Fixture Status' },
   { path: '/api/neo4j/graph', expectJson: true, name: 'Neo4j 18-Node Graph' },
   { path: '/api/wholesale/quote', expectJson: true, name: 'Wholesale B2B Quote Engine' }
 ];
@@ -27,12 +27,12 @@ const postEndpoints = [
   {
     path: '/api/approve',
     body: { signature: 'maker-brandon-verified' },
-    name: 'DuploCloud 1-Click Approval'
+    name: 'Local Approval Simulation'
   },
   {
     path: '/api/wholesale/accept',
     body: { quoteId: 'WHQ-MUN89201' },
-    name: 'Wholesale Order Acceptance'
+    name: 'Wholesale Acceptance Simulation'
   }
 ];
 
@@ -62,7 +62,7 @@ function request(options, data = null) {
 async function runHealthCheck() {
   console.log('================================================================');
   console.log('🐙 DREAMNETIOPI SYSTEM HEALTH & VIBE AUDIT');
-  console.log('Verifying all server endpoints, proofs, and interactions');
+  console.log('Checking local demo endpoints and simulated interactions; no external provider calls');
   console.log('================================================================\n');
 
   let passed = 0;
@@ -130,7 +130,7 @@ async function runHealthCheck() {
   console.log('================================================================');
 
   if (passed === total) {
-    console.log('🌟 EVERYTHING IS VIBING AND WORKING 100% PERFECTLY!\n');
+    console.log('LOCAL SIMULATION SMOKE CHECKS PASSED. This does not verify provider connections or external actions.\n');
     process.exit(0);
   } else {
     console.error('⚠️ Some tests failed. Review logs above.\n');
