@@ -1,4 +1,4 @@
-// Dreamnetiopi — Client Coordination Engine
+// DreamNet — Client Coordination Engine
 document.addEventListener("DOMContentLoaded", async () => {
   let appState = null;
 
@@ -181,7 +181,7 @@ document.addEventListener("DOMContentLoaded", async () => {
           <div style="font-size: 2.5rem; margin-bottom: 12px;">🛡️</div>
           <h2 class="card-title">All Commitments Harmonized</h2>
           <p class="card-sub" style="max-width: 540px; margin: 0 auto 20px;">
-            The Rehearsal Simulator is standing by. Click the button below to test a live supply disruption and observe how Dreamnetiopi cascades consequences across inventory, storefront, and 5 social channels.
+            The Rehearsal Simulator is standing by. Click the button below to test a live supply disruption and observe how DreamNet cascades consequences across inventory, storefront, and 5 social channels.
           </p>
           <button class="btn btn-chaos" id="btn-empty-chaos">
             <span class="icon">⚡</span> Run Chaos Rehearsal: "Strawberries Out of Stock"
@@ -240,10 +240,10 @@ document.addEventListener("DOMContentLoaded", async () => {
           </div>
 
           <div class="band-receipt-bar" style="margin-top: 14px; background: rgba(0,0,0,0.35); padding: 12px 16px; border-radius: 8px;">
-            <span class="receipt-pill receipt-duplo">🌱 Crusoe Clean Compute: 1,000 Monte Carlo Iterations on A100 SXM4 (0.42 kg CO2e Mitigated)</span>
-            <span class="receipt-pill receipt-openrouter">🎸 Band Protocol: Room 'pier48-rush' (2-of-2 Agent Quorum PASS)</span>
-            <span class="receipt-pill receipt-neo4j">🕸️ Neo4j Causal Graph: 18 Nodes Evaluated</span>
-            <span class="receipt-pill receipt-duplo">🛡️ DuploCloud Gate: /approve (Owner Required)</span>
+            <span class="receipt-pill receipt-duplo">🌱 Crusoe: local CPU simulation only; no provider telemetry</span>
+            <span class="receipt-pill receipt-openrouter">🎸 Band-style room: local fixture; no quorum verification</span>
+            <span class="receipt-pill receipt-neo4j">🕸️ Neo4j: example graph; no query executed</span>
+            <span class="receipt-pill receipt-duplo">🛡️ Approval: local demo state only; no external gate</span>
           </div>
 
           <div class="decision-action-bar">
