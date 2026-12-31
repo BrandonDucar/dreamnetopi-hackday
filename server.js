@@ -13,10 +13,10 @@ const INITIAL_STATE = {
   meta: {
     businessName: "Coastal Freeze Co.",
     tagline: "Ultra-Sublimated Artisan Confections & Fruit Crisps",
-    event: "Saturday Jupiter GreenMarket Pop-Up & Online Delivery",
-    eventDate: "Saturday, Oct 3, 2026",
-    operationalStatus: "NOMINAL",
-    octopusState: "COORDINATING",
+    event: "Illustrative Jupiter GreenMarket rehearsal scenario — not a live event",
+    eventDate: null,
+    operationalStatus: "SIMULATION_ONLY",
+    octopusState: "DEMO_COORDINATION",
     activeView: "today"
   },
   octoArms: [
