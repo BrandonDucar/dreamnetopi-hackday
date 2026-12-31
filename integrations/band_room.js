@@ -36,8 +36,9 @@ let messages = [
     content: "Simulated graph fixture (no Neo4j query executed):\nCypher: MATCH (s:SKU {name:'strawberry', stock:0})-[:SUBSTITUTE]->(m:SKU {name:'mango'})\nPath: (:SKU {name:'strawberry', stock:0})-[:SUBSTITUTE]->(:SKU {name:'mango', stock:50, unitCost:2.10, margin:76.2%})\nProtected: 20 online preorders preserved. Market strawberry allocation zeroed. Mango & blue-raspberry inventory cleared for bundle composition.",
     mentions: ["@offer-desk"],
     receipt: {
-      engine: "neo4j-graph-core",
-      latencyMs: 11.8,
+      engine: "local-graph-fixture",
+      queryExecuted: false,
+      latencyMs: null,
       query: "(:SKU {name:'strawberry', stock:0})-[:SUBSTITUTE]->(:SKU {name:'mango'})"
     }
   },
@@ -84,8 +85,8 @@ let messages = [
     mentions: ["@offer-desk", "@campaign-desk"],
     receipt: {
       humanGateStatus: "SIMULATED",
-      signatureDigest: "sha256:d82e4f01ba837264a938cde1103728f93821aa08127361849182049102948201",
-      approvalTimestamp: new Date().toISOString()
+      signatureDigest: null,
+      recordedAt: new Date().toISOString()
     }
   }
 ];
@@ -106,7 +107,7 @@ function getRoomState() {
     governanceModel: "Local simulation of a multi-peer quorum and owner gate; no Band Protocol vote or signature was verified.",
     messages,
     openRouterProof: {
-      modelsUsed: [
+      modelsReferenced: [
         "openrouter/anthropic/claude-3.5-sonnet",
         "openrouter/meta-llama/llama-3.1-70b-instruct"
       ],
@@ -115,7 +116,8 @@ function getRoomState() {
       providerCallsMade: false
     },
     neo4jProof: {
-      cypherExecuted: "MATCH (s:SKU {name:'strawberry', stock:0})-[:SUBSTITUTE]->(m:SKU {name:'mango'}) RETURN s, m",
+      queryExecuted: false,
+      exampleQuery: "MATCH (s:SKU {name:'strawberry', stock:0})-[:SUBSTITUTE]->(m:SKU {name:'mango'}) RETURN s, m",
       substituteNode: "(:SKU {name:'mango', stock:50})"
     },
     duploCloudProof: {
