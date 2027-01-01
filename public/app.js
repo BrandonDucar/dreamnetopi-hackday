@@ -1,4 +1,4 @@
-// Dreamnetiopi — Client Coordination Engine
+// DreamNet — Client Coordination Engine
 document.addEventListener("DOMContentLoaded", async () => {
   let appState = null;
 
@@ -181,7 +181,7 @@ document.addEventListener("DOMContentLoaded", async () => {
           <div style="font-size: 2.5rem; margin-bottom: 12px;">🛡️</div>
           <h2 class="card-title">All Commitments Harmonized</h2>
           <p class="card-sub" style="max-width: 540px; margin: 0 auto 20px;">
-            The Rehearsal Simulator is standing by. Click the button below to test a live supply disruption and observe how Dreamnetiopi cascades consequences across inventory, storefront, and 5 social channels.
+            The Rehearsal Simulator is standing by. Click the button below to test a live supply disruption and observe how DreamNet cascades consequences across inventory, storefront, and 5 social channels.
           </p>
           <button class="btn btn-chaos" id="btn-empty-chaos">
             <span class="icon">⚡</span> Run Chaos Rehearsal: "Strawberries Out of Stock"
@@ -204,7 +204,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
           <div class="graph-trace-box">
             <div class="graph-trace-title">
-              <span>🕸️</span> Neo4j Causal Graph Trace (${dec.consequenceTraced.graphNodesEvaluated} Nodes Evaluated)
+              <span>🕸️</span> Example dependency map (${dec.consequenceTraced.fixtureNodesReferenced} fixture nodes; no Neo4j query executed)
             </div>
             <div class="consequence-timeline">
               ${dec.consequenceTraced.affectedEntities.map((step, idx) => `
@@ -222,8 +222,8 @@ document.addEventListener("DOMContentLoaded", async () => {
               <div class="diff-offer-title">${dec.diff.oldBundle}</div>
               <div class="diff-metrics">
                 <div>Price: $${dec.diff.oldPrice.toFixed(2)}</div>
-                <div>Status: Strawberry supply deficit locks market booth</div>
-                <div>Social: 5 Postiz drafts referencing unavailable strawberries</div>
+                <div>Demo scenario: strawberry unavailable; no inventory system was read or updated</div>
+                <div>Proposed campaign copy references unavailable strawberries; not sent</div>
               </div>
             </div>
 
@@ -232,18 +232,18 @@ document.addEventListener("DOMContentLoaded", async () => {
               <div class="diff-offer-title">${dec.diff.newBundle}</div>
               <div class="diff-metrics">
                 <div>New Price: $${dec.diff.newPrice.toFixed(2)} (${dec.diff.newOffer.grossMargin} Margin)</div>
-                <div>Customer Safety: 20 Online orders 100% protected first</div>
-                <div>Social: 5 Postiz drafts pivoted to Swicy Mango Tajín ASMR</div>
-                <div>Revenue Lift: +$312.40 projected booth contribution margin</div>
+                <div>Illustrative rule: prioritize example preorders; no live order data was read</div>
+                <div>Proposed campaign copy pivots to Swicy Mango Tajín; not sent</div>
+                <div>Illustrative scenario only; not a measured forecast</div>
               </div>
             </div>
           </div>
 
           <div class="band-receipt-bar" style="margin-top: 14px; background: rgba(0,0,0,0.35); padding: 12px 16px; border-radius: 8px;">
-            <span class="receipt-pill receipt-duplo">🌱 Crusoe Clean Compute: 1,000 Monte Carlo Iterations on A100 SXM4 (0.42 kg CO2e Mitigated)</span>
-            <span class="receipt-pill receipt-openrouter">🎸 Band Protocol: Room 'pier48-rush' (2-of-2 Agent Quorum PASS)</span>
-            <span class="receipt-pill receipt-neo4j">🕸️ Neo4j Causal Graph: 18 Nodes Evaluated</span>
-            <span class="receipt-pill receipt-duplo">🛡️ DuploCloud Gate: /approve (Owner Required)</span>
+            <span class="receipt-pill receipt-duplo">🌱 Crusoe: local CPU simulation only; no provider telemetry</span>
+            <span class="receipt-pill receipt-openrouter">🎸 Band-style room: local fixture; no quorum verification</span>
+            <span class="receipt-pill receipt-neo4j">🕸️ Neo4j: example graph; no query executed</span>
+            <span class="receipt-pill receipt-duplo">🛡️ Approval: local demo state only; no external gate</span>
           </div>
 
           <div class="decision-action-bar">
@@ -343,7 +343,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       appState = data.state;
       renderAll();
       switchTab("tab-decisions");
-      showToast("🕸️ Neo4j Graph traced 18 causal impacts. Review diff!", "chaos");
+      showToast("🕸️ Local rehearsal fixture generated; no Neo4j query or live inventory check was made.", "chaos");
     } catch (err) {
       console.error(err);
     }
@@ -351,13 +351,13 @@ document.addEventListener("DOMContentLoaded", async () => {
 
   // Approve Decision
   async function approveCurrentDecision() {
-    showToast("Propagating approvals to Storefront & Postiz...", "info");
+    showToast("Updating local rehearsal state only; no external actions will run.", "info");
     try {
       const res = await fetch("/api/decision/approve", { method: "POST" });
       const data = await res.json();
       appState = data.state;
       renderAll();
-      showToast("✅ Changes verified & scheduled across 5 Postiz channels!", "success");
+      showToast("Simulation state updated. No Postiz or storefront action was executed.", "info");
     } catch (err) {
       console.error(err);
     }
@@ -386,7 +386,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   btnCancelVoice?.addEventListener("click", closeModal);
 
   btnProcessVoice?.addEventListener("click", async () => {
-    showToast("Plaud AI transcribing and parsing brief...", "info");
+    showToast("Processing a local Plaud transcript fixture; no device or API is connected.", "info");
     closeModal();
     try {
       const res = await fetch("/api/voice-brief", {
@@ -395,7 +395,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         body: JSON.stringify({ text: voiceBriefInput.value })
       });
       const data = await res.json();
-      showToast("Voice brief extracted: Saturday GreenMarket ready!", "success");
+      showToast("Local transcript fixture processed; no Plaud device or provider was used.", "info");
     } catch (err) {
       console.error(err);
     }
@@ -406,15 +406,15 @@ document.addEventListener("DOMContentLoaded", async () => {
   btnResetDemo?.addEventListener("click", resetDemo);
 
   document.getElementById("btn-sync-shopify")?.addEventListener("click", () => {
-    showToast("Merge API: Synced Shopify + Square inventory in 42ms.", "success");
+    showToast("Simulation only: no Shopify, Merge, or Square API call was made.", "info");
   });
 
   document.getElementById("btn-postiz-stage-all")?.addEventListener("click", () => {
-    showToast("Postiz API: 5/5 Platform drafts staged with cryptographic receipt!", "success");
+    showToast("Simulation only: no Postiz drafts were created and no external receipt was issued.", "info");
   });
 
   document.getElementById("btn-export-proof")?.addEventListener("click", () => {
-    showToast("Exported ProofStack receipt: sha256:d82e...7b4a", "success");
+    showToast("Demo receipt preview only; no external execution receipt was created.", "info");
   });
 
   // Wholesale Desk Handlers
@@ -650,7 +650,7 @@ document.addEventListener("DOMContentLoaded", async () => {
           } else if (msg.receipt.humanGateStatus) {
             receiptHtml = `
               <div class="band-receipt-bar">
-                <span class="receipt-pill receipt-duplo">🛡️ DuploCloud Signature: ${msg.receipt.signatureDigest.slice(0, 24)}...</span>
+                <span class="receipt-pill receipt-duplo">🛡️ ${msg.receipt.signatureDigest ? "Signature: " + msg.receipt.signatureDigest.slice(0, 24) + "..." : "Simulation only — no signature issued"}</span>
                 <span class="receipt-pill receipt-duplo">Status: ${msg.receipt.humanGateStatus}</span>
               </div>
             `;
@@ -769,88 +769,57 @@ document.addEventListener("DOMContentLoaded", async () => {
     try {
       const res = await fetch("/api/crusoe/status");
       const data = await res.json();
-      if (!data.telemetry) return;
 
-      const t = data.telemetry;
-      if (headerCarbonStat) {
-        headerCarbonStat.textContent = `${t.cleanEnergyRating} Clean • ${t.totalCarbonMitigatedKgCO2e} kg CO2e Mitigated`;
-      }
-      if (crusoeCleanRating) crusoeCleanRating.textContent = t.cleanEnergyRating;
-      if (crusoeCarbonMitigated) crusoeCarbonMitigated.textContent = `${t.totalCarbonMitigatedKgCO2e} kg`;
-      if (crusoeMethaneDiverted) crusoeMethaneDiverted.textContent = `${t.methaneMitigatedCubicMeters || '1.90'} m³`;
-      if (crusoeGpuType) crusoeGpuType.textContent = "A100 80GB";
+      if (headerCarbonStat) headerCarbonStat.textContent = "Not connected · local simulation only";
+      if (crusoeCleanRating) crusoeCleanRating.textContent = "N/A";
+      if (crusoeCarbonMitigated) crusoeCarbonMitigated.textContent = "Not measured";
+      if (crusoeMethaneDiverted) crusoeMethaneDiverted.textContent = "Not measured";
+      if (crusoeGpuType) crusoeGpuType.textContent = "No provider connection";
 
-      if (crusoeJobsTbody && data.activeJobs) {
-        crusoeJobsTbody.innerHTML = data.activeJobs.map(j => `
-          <tr>
-            <td><code>${j.jobId}</code></td>
-            <td><strong>${j.engine || j.type}</strong></td>
-            <td>${j.instance}</td>
-            <td>${j.durationSec}s</td>
-            <td><span style="color: #6ee7b7;">🌱 ${j.powerSource}</span></td>
-            <td><strong>${j.carbonMitigatedKg} kg CO2e</strong></td>
-            <td><span class="tentacle-status-badge ${j.status === 'COMPLETED' ? 'badge-synced' : 'badge-ready'}">${j.status}</span></td>
-          </tr>
-        `).join("");
+      if (crusoeJobsTbody) {
+        crusoeJobsTbody.innerHTML = `<tr><td colspan="7">No Crusoe jobs or provider telemetry are verified. Local simulations appear separately as demo results.</td></tr>`;
       }
     } catch (err) {
-      console.error("Crusoe telemetry fetch error:", err);
+      console.error("Simulation status fetch error:", err);
     }
   }
 
-  // Run Clean Compute Simulation on Crusoe
+  // Run a local CPU simulation; this is not a Crusoe workload.
   btnRunCrusoeSim?.addEventListener("click", async () => {
-    showToast("Launching 1,000 Monte Carlo supply permutations on Crusoe A100...", "info");
-    if (crusoeSimResultContainer) {
-      crusoeSimResultContainer.innerHTML = `
-        <div class="card" style="padding: 20px; text-align: center;">
-          <div style="font-size: 1.5rem; margin-bottom: 8px;">🌱 ⚡</div>
-          <div style="font-weight: 700; color: #6ee7b7;">Executing on Crusoe Rockies-1 Cluster...</div>
-          <div style="font-size: 0.8rem; color: #94a3b8;">Diverting flared methane to power 1,000 Monte Carlo supply yield permutations</div>
-        </div>
-      `;
-    }
+    showToast("Running 1,000 local simulation iterations; no Crusoe API call.", "info");
 
     try {
       const res = await fetch("/api/crusoe/simulate", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ type: "MONTE_CARLO_DISRUPTION_REHEARSAL" })
+        body: JSON.stringify({ type: "LOCAL_CPU_DEMO" })
       });
       const data = await res.json();
-      if (!data.ok || !data.job) return;
+      if (!data.ok || !data.job) throw new Error("Local simulation did not return a result.");
 
-      const job = data.job;
-      const sum = data.summary;
-
+      const { job, summary } = data;
       if (crusoeSimResultContainer) {
         crusoeSimResultContainer.innerHTML = `
           <div class="esg-certificate-box">
             <div class="esg-header">
-              <div class="esg-title">
-                <span>🌱</span> Crusoe ESG Zero-Carbon Operational Certificate
-              </div>
-              <div class="esg-cert-hash">${job.proofHash}</div>
+              <div class="esg-title">Local Simulation Result — Not a Provider Receipt</div>
+              <div class="esg-cert-hash">Simulation ID: ${job.simulationId}</div>
             </div>
             <p style="font-size: 0.85rem; color: #e2e8f0; line-height: 1.4;">
-              Verified clean compute execution on Crusoe Rockies-1 A100 cluster. 1,000 supply-chain variance iterations completed in ${job.durationSec}s with zero net carbon footprint.
+              ${data.notice} No GPU cluster, clean-energy measurement, or carbon reduction is claimed.
             </p>
             <div class="esg-stats-row">
               <div class="esg-stat-item">
-                <div class="esg-stat-label">Permutations</div>
-                <div class="esg-stat-val">${sum.permutationsSimulated} Runs</div>
+                <div class="esg-stat-label">Local Iterations</div>
+                <div class="esg-stat-val">${summary.permutationsSimulated}</div>
               </div>
               <div class="esg-stat-item">
-                <div class="esg-stat-label">Optimal Pivot SKU</div>
-                <div class="esg-stat-val">${sum.bestAlternativeSKU}</div>
+                <div class="esg-stat-label">Local Runtime</div>
+                <div class="esg-stat-val">${summary.localRuntimeMs} ms</div>
               </div>
               <div class="esg-stat-item">
-                <div class="esg-stat-label">Projected Margin</div>
-                <div class="esg-stat-val" style="color: #6ee7b7;">${sum.projectedMargin}</div>
-              </div>
-              <div class="esg-stat-item">
-                <div class="esg-stat-label">CO2e Mitigated</div>
-                <div class="esg-stat-val" style="color: #34d399;">${sum.carbonMitigatedKgCO2e} kg</div>
+                <div class="esg-stat-label">External Provider Call</div>
+                <div class="esg-stat-val">No</div>
               </div>
             </div>
           </div>
@@ -858,10 +827,10 @@ document.addEventListener("DOMContentLoaded", async () => {
       }
 
       await renderCrusoeCockpit();
-      showToast("Crusoe A100 simulation completed! ESG Certificate verified.", "success");
+      showToast("Local simulation completed. No Crusoe job or ESG certificate was generated.", "info");
     } catch (err) {
       console.error(err);
-      showToast("Error running Crusoe simulation", "error");
+      showToast("Error running local simulation", "error");
     }
   });
 

@@ -6,7 +6,7 @@
   "scripts": {
     "start": "node server.js",
     "dev": "node --watch server.js",
-    "test": "node scripts/test_system_health.js",
+    "test": "node scripts/test_system_health.js && node scripts/test_simulation_boundaries.js",
     "proof:band": "node scripts/run_band_proof.js",
     "proof:plaud": "node scripts/run_plaud_proof.js",
     "proof:all": "node scripts/test_system_health.js && node scripts/run_band_proof.js && node scripts/run_plaud_proof.js"

@@ -8,24 +8,26 @@ const PORT = process.env.PORT || 4242;
 
 // Coastal Freeze Co. Real Inventory & Base Offer
 const INITIAL_STATE = {
+  mode: "SIMULATION",
+  externalProviderCallsMade: false,
   meta: {
     businessName: "Coastal Freeze Co.",
     tagline: "Ultra-Sublimated Artisan Confections & Fruit Crisps",
-    event: "Saturday Jupiter GreenMarket Pop-Up & Online Delivery",
-    eventDate: "Saturday, Oct 3, 2026",
-    operationalStatus: "NOMINAL",
-    octopusState: "COORDINATING",
+    event: "Illustrative Jupiter GreenMarket rehearsal scenario — not a live event",
+    eventDate: null,
+    operationalStatus: "SIMULATION_ONLY",
+    octopusState: "DEMO_COORDINATION",
     activeView: "today"
   },
   octoArms: [
-    { armId: 1, name: "Voice Ingestion", sponsor: "Plaud AI", status: "ONLINE", icon: "🎙️", desc: "Transcribing founder voice memos into structured briefs" },
-    { armId: 2, name: "Local Intelligence", sponsor: "Brave Search API", status: "ONLINE", icon: "🦁", desc: "Real-time weather, crowd forecast & vendor roster" },
-    { armId: 3, name: "Market Trends", sponsor: "Similarweb", status: "ONLINE", icon: "📈", desc: "Tracking trending confection keywords in Palm Beach" },
-    { armId: 4, name: "Causal Graph", sponsor: "Neo4j", status: "ONLINE", icon: "🕸️", desc: "Evaluating 18-node dependency network in real-time" },
-    { armId: 5, name: "Copy Engine", sponsor: "OpenRouter", status: "ONLINE", icon: "⚡", desc: "Routing tailored voice copy via Claude 3.5 Sonnet" },
-    { armId: 6, name: "Agent Quorum", sponsor: "Band Protocol", status: "ONLINE", icon: "🛡️", desc: "2-of-2 Agent consensus on pricing & margin guardrails" },
-    { armId: 7, name: "Storefront Sync", sponsor: "Merge.dev + Vultr", status: "ONLINE", icon: "🔗", desc: "Shopify + Square sync with global CDN edge check" },
-    { armId: 8, name: "Human TasteGate", sponsor: "Nebius AI + UserTesting", status: "ONLINE", icon: "👅", desc: "Quality tone score 9.8/10 + simulated buyer validation" }
+    { armId: 1, name: "Voice Ingestion", sponsor: "Plaud AI", status: "SIMULATED", icon: "🎙️", desc: "Prewritten transcript fixture; no microphone or Plaud API connected" },
+    { armId: 2, name: "Local Intelligence", sponsor: "Brave Search API", status: "SIMULATED", icon: "🦁", desc: "No search, weather, or crowd data API called" },
+    { armId: 3, name: "Market Trends", sponsor: "Similarweb", status: "SIMULATED", icon: "📈", desc: "No live analytics or trend source connected" },
+    { armId: 4, name: "Causal Graph", sponsor: "Neo4j", status: "SIMULATED", icon: "🕸️", desc: "Static dependency fixture; no Neo4j query executed" },
+    { armId: 5, name: "Copy Engine", sponsor: "OpenRouter", status: "SIMULATED", icon: "⚡", desc: "Prewritten copy fixture; no model API call made" },
+    { armId: 6, name: "Agent Quorum", sponsor: "Band Protocol", status: "SIMULATED", icon: "🛡️", desc: "Local quorum illustration; no external consensus verified" },
+    { armId: 7, name: "Storefront Sync", sponsor: "Merge.dev + Vultr", status: "SIMULATED", icon: "🔗", desc: "No Shopify, Square, Merge, or CDN API call made" },
+    { armId: 8, name: "Human TasteGate", sponsor: "Nebius AI + UserTesting", status: "SIMULATED", icon: "👅", desc: "No model evaluation or human panel feedback collected" }
   ],
   inventory: [
     {
@@ -189,7 +191,7 @@ function injectStrawberryChaos() {
   strawberry.marketAllocated = 0; // 0 bags for market!
   strawberry.status = "DEFICIT_PROTECTED";
 
-  state.meta.operationalStatus = "REHEARSAL_ALERT";
+  state.meta.operationalStatus = "SIMULATED_REHEARSAL_ALERT";
   state.meta.octopusState = "REHEARSING_DISRUPTION";
 
   const newOffer = {
@@ -230,7 +232,7 @@ function injectStrawberryChaos() {
       handle: "Coastal Freeze Co.",
       type: "Community Event Post",
       characterLimit: 5000,
-      content: "🚨 Menu Update for Saturday's Jupiter GreenMarket! We've pivoted our featured bundle to the fan-favorite Swicy Mango Tajín & Galaxy Crunch Star-Pack ($19.99). All online orders are 100% protected and ready for pickup!",
+      content: "DEMO SCENARIO ONLY: Proposed menu update to the Swicy Mango Tajín & Galaxy Crunch Star-Pack ($19.99). Example preorders are prioritized in this simulation; no live orders or pickup readiness were checked.",
       media: "swicy_bundle_facebook.webp",
       tasteGateScore: 9.7,
       status: "REVISED_PENDING_APPROVAL"
@@ -263,32 +265,34 @@ function injectStrawberryChaos() {
   state.pendingDecision = {
     decisionId: `DEC-${Date.now().toString(36).toUpperCase()}`,
     title: "Disruption Recovery: Strawberry Inventory Depleted",
-    trigger: "Harvest Right Chamber Sensor / Batch Inspection reports strawberries unavailable for market allocation.",
+    trigger: "Demo fixture: strawberries are unavailable for this rehearsal; no sensor or batch record was read.",
     severity: "HIGH_OPPORTUNITY",
     consequenceTraced: {
-      graphNodesEvaluated: 18,
+      fixtureNodesReferenced: 18,
       affectedEntities: [
-        "Product: Jupiter Sweet Strawberry Slices (Market stock: 30 -> 0)",
-        "Customer Commitment: 20 Online Preorders Protected (12 stock assigned, 8 waitlisted priority)",
-        "Storefront Hero Offer: 'Jupiter Sunrise Duo' -> 'Swicy Cosmic Star-Pack'",
-        "Social Promotion: 5 Platform Postiz Drafts Re-written for Swicy Mango Tajín",
-        "Kitchen Task COM-02: Shift sealing trays from strawberry to Swicy Mango pouches",
-        "Projected Revenue: Increases from $387.25 to $699.65 (+80.6% gross margin lift)"
+        "Fixture scenario: strawberry market allocation changes from 30 to 0; no inventory system was queried.",
+        "Illustrative commitment rule: prioritize example preorders; no live orders were read or protected.",
+        "Proposed demo offer: 'Jupiter Sunrise Duo' -> 'Swicy Cosmic Star-Pack'; not published.",
+        "Proposed campaign copy pivots to Swicy Mango Tajín; nothing was sent to Postiz.",
+        "Proposed kitchen task: shift example sealing trays; no work order was dispatched.",
+        "Illustrative revenue scenario only; no forecast or margin was independently measured."
       ]
     },
     crusoeProof: {
-      cluster: "Crusoe Rockies-1 Clean Data Center",
-      instance: crusoeSim.job.instance,
+      mode: "SIMULATION",
+      verified: false,
+      providerApiCalled: false,
+      simulationId: crusoeSim.job.simulationId,
       iterations: crusoeSim.job.iterations,
-      carbonMitigatedKg: crusoeSim.job.carbonMitigatedKg,
-      proofHash: crusoeSim.job.proofHash,
-      durationSec: crusoeSim.job.durationSec
+      localRuntimeMs: crusoeSim.job.durationMs
     },
     bandQuorumProof: {
       room: "pier48-rush",
-      status: "CONSENSUS_REACHED",
+      status: "SIMULATION_ONLY",
+      verified: false,
+      providerCallMade: false,
       participatingPeers: ["@offer-desk", "@campaign-desk", "@neo4j-tracer", "@founder"],
-      approvalGate: "/approve"
+      approvalGate: "/approve (local demo route)"
     },
     diff: {
       oldBundle: state.currentOffer.name,
@@ -300,7 +304,7 @@ function injectStrawberryChaos() {
       newOffer,
       revisedChannels
     },
-    status: "PENDING_OPERATOR_APPROVAL"
+    status: "PENDING_LOCAL_REVIEW"
   };
 
   return state;
@@ -313,8 +317,8 @@ function approveDecision() {
   const { newOffer, revisedChannels } = state.pendingDecision.diff;
 
   state.currentOffer = newOffer;
-  state.postizCampaign.channels = revisedChannels.map(c => ({ ...c, status: "APPROVED_FOR_POSTIZ" }));
-  state.postizCampaign.status = "APPROVED";
+  state.postizCampaign.channels = revisedChannels.map(c => ({ ...c, status: "SIMULATED_APPROVAL_ONLY" }));
+  state.postizCampaign.status = "SIMULATION_ONLY";
 
   const com2 = state.commitments.find(c => c.id === "COM-02");
   if (com2) {
@@ -324,19 +328,19 @@ function approveDecision() {
 
   const com3 = state.commitments.find(c => c.id === "COM-03");
   if (com3) {
-    com3.task = "Broadcast Swicy Cosmic Star-Pack across 5 platforms via Postiz";
-    com3.status = "DISPATCHED";
-    com3.verifiedBy = "Postiz API Live Queue (Token #PSTZ-9921)";
+    com3.task = "Preview a 5-platform campaign; no external post is sent";
+    com3.status = "SIMULATED";
+    com3.verifiedBy = "Local simulation only; no Postiz API call";
   }
 
   state.history.unshift({
-    event: `${new Date().toLocaleTimeString()} - Strawberry Shortage Pivot Approved`,
-    description: `Swapped hero offer to Swicy Cosmic Star-Pack ($19.99, +80.6% margin). Re-routed packaging tray task COM-02. Staged Postiz broadcast to 5 channels. Protected 100% of online preorder commitments.`
+    event: `${new Date().toLocaleTimeString()} - Local Strawberry Shortage Rehearsal Simulated`,
+    description: "Local rehearsal state updated only. No storefront, inventory, Postiz, or external service was modified."
   });
 
   state.pendingDecision = null;
-  state.meta.operationalStatus = "ADAPTED_STABLE";
-  state.meta.octopusState = "SYNCHRONIZED";
+  state.meta.operationalStatus = "SIMULATION_ONLY";
+  state.meta.octopusState = "SIMULATION_COMPLETE";
 
   return state;
 }
@@ -447,14 +451,14 @@ const server = http.createServer((req, res) => {
   if ((pathname === "/api/chaos/strawberry-shortage" || pathname === "/api/rehearse/chaos") && req.method === "POST") {
     const updated = injectStrawberryChaos();
     res.writeHead(200, { "Content-Type": "application/json" });
-    res.end(JSON.stringify({ ok: true, state: updated, message: "Rehearsal disruption triggered: Strawberry shortage propagated through Neo4j graph." }));
+    res.end(JSON.stringify({ ok: true, state: updated, message: "Local rehearsal fixture generated; no Neo4j query or inventory change occurred." }));
     return;
   }
 
   if ((pathname === "/api/decision/approve" || pathname === "/api/approve") && req.method === "POST") {
     const updated = approveDecision();
     res.writeHead(200, { "Content-Type": "application/json" });
-    res.end(JSON.stringify({ ok: true, state: updated, message: "Consequence diff approved! Storefront updated, Postiz 5-platform broadcast scheduled." }));
+    res.end(JSON.stringify({ ok: true, state: updated, message: "Simulation state updated. No storefront update or Postiz broadcast was executed." }));
     return;
   }
 
@@ -554,10 +558,12 @@ const server = http.createServer((req, res) => {
       res.end(JSON.stringify({
         ok: true,
         quoteId,
-        status: "ACCEPTED",
-        inventoryLocked: true,
-        stripeInvoiceUrl: "https://buy.stripe.com/test_coastal_freeze_b2b_sample",
-        shopifyDraftOrderId: "DRAFT-88219"
+        mode: "SIMULATION",
+        status: "SIMULATED_ACCEPTANCE",
+        inventoryLocked: false,
+        stripeInvoiceUrl: null,
+        shopifyDraftOrderId: null,
+        message: "No order, invoice, or inventory reservation was created."
       }));
     });
     return;
@@ -567,6 +573,10 @@ const server = http.createServer((req, res) => {
     const causal = sponsors.neo4j.queryCausalImpact("SKU-STRAWBERRY");
     res.writeHead(200, { "Content-Type": "application/json" });
     res.end(JSON.stringify({
+      mode: "SIMULATION",
+      graphSource: "STATIC_FIXTURE",
+      queryExecuted: false,
+      notice: "This graph is an illustrative fixture. No Neo4j database or query was used.",
       nodes: [
         { id: "SKU-STRAWBERRY", label: "SKU: Strawberry Slices", group: "inventory", color: "#ff4466" },
         { id: "SKU-MANGO", label: "SKU: Swicy Mango Tajín", group: "inventory", color: "#ffa500" },
@@ -648,13 +658,17 @@ const server = http.createServer((req, res) => {
     res.writeHead(200, { "Content-Type": "application/json" });
     res.end(JSON.stringify({
       ok: true,
+      mode: "SIMULATION",
+      externalProviderCallsMade: false,
+      notice: "This is a local rehearsal summary, not a provider execution proof or cryptographic receipt.",
       timestamp: new Date().toISOString(),
       room: state.room,
       peers: state.peers,
       proofTrail: {
         bandProtocol: {
           room: state.room,
-          quorumVerified: "2-of-2 Agent Quorum PASS",
+          status: "SIMULATION_ONLY",
+          quorumVerified: false,
           governanceModel: state.governanceModel
         },
         openRouter: state.openRouterProof,

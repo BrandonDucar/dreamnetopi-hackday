@@ -2,13 +2,13 @@
  * Band Interaction Layer — Room: pier48-rush
  * The AI Conference Hack Day 2026 — Pier 48 Shed B, San Francisco
  * 
- * Implements the required 10-minute proof:
+ * Local simulation fixture only; no Band, OpenRouter, Neo4j, DuploCloud, or Crusoe provider is connected.
  * 1. Coordination room: 'pier48-rush'
  * 2. Peers: @founder, @offer-desk, @campaign-desk, @neo4j-tracer
  * 3. @offer-desk powered by OpenRouter (model: openrouter/anthropic/claude-3.5-sonnet)
  * 4. Neo4j substitute path: (:SKU {name:'strawberry', stock:0})-[:SUBSTITUTE]->(:SKU {name:'mango'})
  * 5. @campaign-desk draft via OpenRouter (model: openrouter/meta-llama/llama-3.1-70b-instruct)
- * 6. DuploCloud human gate approval link: /approve
+ * 6. Local demo approval route: /approve (not a DuploCloud integration)
  */
 
 const fs = require('fs');
@@ -33,11 +33,12 @@ let messages = [
     sender: "@neo4j-tracer",
     role: "Neo4j Causal Graph Engine",
     avatar: "🕸️",
-    content: "Neo4j Knowledge Graph Traversal Result:\nCypher: MATCH (s:SKU {name:'strawberry', stock:0})-[:SUBSTITUTE]->(m:SKU {name:'mango'})\nPath: (:SKU {name:'strawberry', stock:0})-[:SUBSTITUTE]->(:SKU {name:'mango', stock:50, unitCost:2.10, margin:76.2%})\nProtected: 20 online preorders preserved. Market strawberry allocation zeroed. Mango & blue-raspberry inventory cleared for bundle composition.",
+    content: "Simulated graph fixture (no Neo4j query executed):\nCypher: MATCH (s:SKU {name:'strawberry', stock:0})-[:SUBSTITUTE]->(m:SKU {name:'mango'})\nPath: (:SKU {name:'strawberry', stock:0})-[:SUBSTITUTE]->(:SKU {name:'mango', stock:50, unitCost:2.10, margin:76.2%})\nProtected: 20 online preorders preserved. Market strawberry allocation zeroed. Mango & blue-raspberry inventory cleared for bundle composition.",
     mentions: ["@offer-desk"],
     receipt: {
-      engine: "neo4j-graph-core",
-      latencyMs: 11.8,
+      engine: "local-graph-fixture",
+      queryExecuted: false,
+      latencyMs: null,
       query: "(:SKU {name:'strawberry', stock:0})-[:SUBSTITUTE]->(:SKU {name:'mango'})"
     }
   },
@@ -50,11 +51,11 @@ let messages = [
     content: "Offer rewritten for Pier 48 Rush:\n• Hero Bundle: 'Pier 48 Swicy Cosmic Duo' (Swicy Mango Tajín + Blue Raspberry Galaxy Crunch)\n• Price: $19.99 (Retail value: $22.48, savings $2.49)\n• Blended Gross Margin: 76.2% (exceeds 65% target floor)\n• Status: Staged / Not Published.\n\n@campaign-desk please draft the 5-platform social promotion and hand off the approval link to @founder.",
     mentions: ["@campaign-desk", "@founder"],
     receipt: {
-      provider: "OpenRouter",
+      provider: "OpenRouter (not called; fixture only)",
       model: "openrouter/anthropic/claude-3.5-sonnet",
       tokens: 284,
-      costUsd: 0.0028,
-      requestId: "gen-or-pier48-offer-99214"
+      costUsd: null,
+      requestId: null
     }
   },
   {
@@ -63,14 +64,14 @@ let messages = [
     sender: "@campaign-desk",
     role: "Band Agent (Campaign Desk)",
     avatar: "📢",
-    content: "Staged 5-platform campaign in Postiz:\n1. Instagram: Carousel reveal of Swicy Mango Tajín\n2. TikTok: ASMR crisp audio soundbite\n3. Facebook: Community event update for Pier 48 booth\n4. X / Twitter: Live thread with inventory count\n5. Threads: Interactive preorder call-to-action\n\nHuman Approval Gate required per Band governance policy.\nLive DuploCloud Approval URL: http://localhost:4242/approve\n@founder please click to approve or reject.",
+    content: "Simulated 5-platform campaign draft (not sent to Postiz):\n1. Instagram: Carousel reveal of Swicy Mango Tajín\n2. TikTok: ASMR crisp audio soundbite\n3. Facebook: Community event update for Pier 48 booth\n4. X / Twitter: Live thread with inventory count\n5. Threads: Interactive preorder call-to-action\n\nHuman Approval Gate required per Band governance policy.\nLocal simulation approval URL: http://localhost:4242/approve\n@founder please click to approve or reject.",
     mentions: ["@founder"],
     receipt: {
-      provider: "OpenRouter",
+      provider: "OpenRouter (not called; fixture only)",
       model: "openrouter/meta-llama/llama-3.1-70b-instruct",
       tokens: 342,
-      costUsd: 0.00068,
-      requestId: "gen-or-pier48-camp-99215",
+      costUsd: null,
+      requestId: null,
       humanGateUrl: "http://localhost:4242/approve"
     }
   },
@@ -80,49 +81,55 @@ let messages = [
     sender: "@founder",
     role: "Owner / Food Maker (Brandon)",
     avatar: "👨‍🍳",
-    content: "APPROVED via DuploCloud human gate. Margin looks great (+80.6% revenue lift) and online preorders are protected. Dispatch to Postiz and notify kitchen packaging!",
+    content: "Demo approval state recorded locally; no DuploCloud or Postiz call was made. Margin looks great (+80.6% revenue lift) and online preorders are protected. Dispatch to Postiz and notify kitchen packaging!",
     mentions: ["@offer-desk", "@campaign-desk"],
     receipt: {
-      humanGateStatus: "APPROVED",
-      signatureDigest: "sha256:d82e4f01ba837264a938cde1103728f93821aa08127361849182049102948201",
-      approvalTimestamp: new Date().toISOString()
+      humanGateStatus: "SIMULATED",
+      signatureDigest: null,
+      recordedAt: new Date().toISOString()
     }
   }
 ];
 
 function getRoomState() {
   return {
+    mode: "SIMULATION",
+    externalProviderCallsMade: false,
+    notice: "Messages, quorum outcomes, graph results, costs, and receipts are synthetic fixtures. No external service was called.",
     room: ROOM_NAME,
     topic: "Pier 48 Rush — Strawberry Shortage Disruption Rehearsal",
     peers: [
-      { id: "@founder", name: "Brandon Ducar", role: "Owner / Food Maker", avatar: "👨‍🍳", status: "ONLINE" },
-      { id: "@offer-desk", name: "Offer Synthesis Agent", role: "Band Autonomous Desk", avatar: "🏷️", status: "ACTIVE" },
-      { id: "@campaign-desk", name: "Omnichannel Promotion Agent", role: "Band Autonomous Desk", avatar: "📢", status: "ACTIVE" },
-      { id: "@neo4j-tracer", name: "Neo4j Causal Graph", role: "Deterministic Logic Engine", avatar: "🕸️", status: "ONLINE" }
+      { id: "@founder", name: "Brandon Ducar", role: "Owner / Food Maker", avatar: "👨‍🍳", status: "SIMULATED" },
+      { id: "@offer-desk", name: "Offer Synthesis Agent", role: "Band Autonomous Desk", avatar: "🏷️", status: "SIMULATED" },
+      { id: "@campaign-desk", name: "Omnichannel Promotion Agent", role: "Band Autonomous Desk", avatar: "📢", status: "SIMULATED" },
+      { id: "@neo4j-tracer", name: "Neo4j Causal Graph", role: "Deterministic Logic Engine", avatar: "🕸️", status: "SIMULATED" }
     ],
-    governanceModel: "Band Protocol Multi-Peer Quorum with Owner Gate (2-of-2 Agent Consensus + Owner Signature)",
+    governanceModel: "Local simulation of a multi-peer quorum and owner gate; no Band Protocol vote or signature was verified.",
     messages,
     openRouterProof: {
-      modelsUsed: [
+      modelsReferenced: [
         "openrouter/anthropic/claude-3.5-sonnet",
         "openrouter/meta-llama/llama-3.1-70b-instruct"
       ],
-      totalCostUsd: 0.00348,
-      allCallsViaOpenRouter: true
+      totalCostUsd: null,
+      allCallsViaOpenRouter: false,
+      providerCallsMade: false
     },
     neo4jProof: {
-      cypherExecuted: "MATCH (s:SKU {name:'strawberry', stock:0})-[:SUBSTITUTE]->(m:SKU {name:'mango'}) RETURN s, m",
+      queryExecuted: false,
+      exampleQuery: "MATCH (s:SKU {name:'strawberry', stock:0})-[:SUBSTITUTE]->(m:SKU {name:'mango'}) RETURN s, m",
       substituteNode: "(:SKU {name:'mango', stock:50})"
     },
     duploCloudProof: {
       approvalEndpoint: "/approve",
-      status: "APPROVED",
-      verified: true
+      status: "SIMULATION_ONLY",
+      verified: false,
+      providerCallMade: false
     },
     crusoeProof: {
       computeCluster: "Crusoe Rockies-1 A100 SXM4",
-      carbonMitigatedKg: 0.42,
-      powerSource: "100% Clean Stranded Gas Methane Mitigation"
+      carbonMitigatedKg: null,
+      powerSource: "not measured; no provider connection"
     }
   };
 }
@@ -159,10 +166,10 @@ function sendPeerMessage(sender, text) {
           content: `Analyzing prompt: "${text}"\n\nNeo4j graph confirms 50 units of Swicy Mango Tajín in stock. Margin calculated at 76.2%. Prepared bundle 'Pier 48 Swicy Cosmic Duo' ($19.99). Awaiting DuploCloud approval before triggering Postiz.`,
           mentions: ["@founder", "@campaign-desk"],
           receipt: {
-            provider: "OpenRouter",
+            provider: "OpenRouter (not called; fixture only)",
             model: "openrouter/anthropic/claude-3.5-sonnet",
             tokens: 218,
-            costUsd: 0.0021,
+            costUsd: null,
             requestId: "gen-or-interactive-" + Math.floor(10000 + Math.random() * 90000)
           }
         };
@@ -173,13 +180,13 @@ function sendPeerMessage(sender, text) {
           sender: "@campaign-desk",
           role: "Band Agent (Campaign Desk)",
           avatar: "📢",
-          content: `Acknowledged instruction: "${text}"\n\nDispatched check to 5 connected Postiz channels. All preorders safe and packaging schedules aligned.`,
+          content: `Acknowledged instruction: "${text}"\n\nSimulated local review; no Postiz channels were contacted. All preorders safe and packaging schedules aligned.`,
           mentions: ["@founder"],
           receipt: {
-            provider: "OpenRouter",
+            provider: "OpenRouter (not called; fixture only)",
             model: "openrouter/meta-llama/llama-3.1-70b-instruct",
             tokens: 195,
-            costUsd: 0.00039,
+            costUsd: null,
             requestId: "gen-or-interactive-" + Math.floor(10000 + Math.random() * 90000)
           }
         };

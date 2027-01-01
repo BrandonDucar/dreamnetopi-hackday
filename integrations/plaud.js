@@ -1,5 +1,5 @@
 /**
- * Plaud AI Embedded SDK & Transcription Engine Integration
+ * Local Plaud NotePin S demo fixtures. No device, SDK, or provider is connected.
  * The AI Conference Hack Day 2026 — Pier 48 Shed B, San Francisco
  * 
  * Hardware Target: Plaud NotePin S (Wearable magnetic pin/pendant)
@@ -17,14 +17,17 @@ const fs = require('fs');
 const path = require('path');
 
 const DEVICE_STATUS = {
-  deviceName: "Plaud NotePin S",
-  hardwareId: "PLAUD-NP-88392",
-  firmwareVersion: "v2.4.1-embedded",
-  connection: "BLE 5.3 (Active)",
-  batteryLevel: "94%",
-  storageUsed: "1.2 GB / 64 GB",
-  micStatus: "Dual MEMS Array (Noise-Canceling Active)",
-  lastSyncTime: new Date().toISOString()
+  mode: "SIMULATION",
+  hardwareConnected: false,
+  providerApiCalled: false,
+  deviceName: "Plaud NotePin S (example fixture)",
+  hardwareId: null,
+  firmwareVersion: null,
+  connection: "NOT CONNECTED — simulated fixture only",
+  batteryLevel: null,
+  storageUsed: null,
+  micStatus: "No hardware detected",
+  lastSyncTime: null
 };
 
 // 4 Pre-Configured Operational Voice Presets for Food Makers
@@ -106,28 +109,34 @@ function processAudioStream(presetKey = "INVENTORY_COUNT", customText = null) {
   const transcriptText = customText || preset.rawTranscript;
 
   const result = {
-    receiptId: "PLAUD-REC-" + Date.now().toString(36).toUpperCase(),
+    mode: "SIMULATION",
+    providerApiCalled: false,
+    simulationId: "SIM-PLAUD-" + Date.now().toString(36).toUpperCase(),
+    source: "PREWRITTEN_TRANSCRIPT_FIXTURE",
     device: DEVICE_STATUS,
-    timestamp: new Date().toISOString(),
+    simulatedAt: new Date().toISOString(),
     audio: {
-      fileName: preset.sampleAudio,
-      durationSeconds: 42,
-      sampleRateHz: 48000,
-      channels: "Stereo (Dual MEMS Beamforming)"
+      fileName: null,
+      durationSeconds: null,
+      sampleRateHz: null,
+      channels: null
     },
     transcription: {
       text: transcriptText,
-      speaker: preset.speaker,
-      confidence: preset.acousticConfidence,
-      language: "en-US",
-      engine: "Plaud Whisper Large v3 Turbo + Acoustic Noise Canceling"
+      speaker: null,
+      confidence: null,
+      language: null,
+      engine: "not run — prewritten transcript fixture"
     },
     entities: preset.extractedEntities,
+    entitiesSource: "SYNTHETIC_FIXTURE",
     handoff: {
+      mode: "SIMULATION",
       targetRoom: "pier48-rush",
-      neo4jSync: "AUTO_APPLIED",
-      bandMentionReady: true
-    }
+      neo4jSync: "NOT_EXECUTED",
+      bandMentionReady: false
+    },
+    notice: "No microphone, Plaud device, transcription provider, Neo4j database, or Band service was used."
   };
 
   return result;
